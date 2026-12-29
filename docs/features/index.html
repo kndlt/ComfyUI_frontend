@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ComfyUI frontend features</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        max-width: 1080px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        padding: 0.75rem;
+        border: 1px solid light-dark(#d4d4d8, #3f3f46);
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        position: sticky;
+        top: 0;
+        background: light-dark(#f4f4f5, #27272a);
+      }
+      td:first-child {
+        width: 280px;
+        text-align: center;
+      }
+      td:nth-child(2) {
+        width: 9rem;
+      }
+      td p,
+      td ol {
+        margin: 0.25rem 0 0;
+      }
+      td ol {
+        padding-left: 1.5rem;
+      }
+      button {
+        padding: 0;
+        border: 0;
+        background: none;
+        cursor: zoom-in;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        border: 1px solid light-dark(#d4d4d8, #3f3f46);
+        border-radius: 4px;
+      }
+      [popover] {
+        margin: auto;
+        padding: 0;
+        border: 0;
+        background: none;
+      }
+      [popover]::backdrop {
+        background: rgb(0 0 0 / 0.8);
+      }
+      [popover] button {
+        cursor: zoom-out;
+      }
+      [popover] img {
+        max-width: 94vw;
+        max-height: 92vh;
+        width: auto;
+      }
+      @media (max-width: 640px) {
+        th,
+        td {
+          padding: 0.5rem;
+        }
+        td:first-child {
+          width: 34%;
+        }
+        td:nth-child(2) {
+          width: 5.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>ComfyUI frontend features</h1>
+    <p>
+      A sample list of what the ComfyUI frontend can do, taken from version
+      1.63.0. Click a screenshot to see it larger.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Screenshot (click for a quick look)</th>
+          <th>Category</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <button popovertarget="node-canvas">
+              <img
+                src="screenshots/node-canvas.webp"
+                alt="Nodes joined by coloured links on the canvas"
+                width="278"
+                height="200"
+              />
+            </button>
+            <div id="node-canvas" popover>
+              <button popovertarget="node-canvas" popovertargetaction="hide">
+                <img
+                  src="screenshots/node-canvas.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>Canvas and nodes</td>
+          <td>
+            <b>Node canvas</b>
+            <p>
+              Shown with Nodes 2.0, the newer node design. It is experimental
+              and off by default on a self-hosted install.
+            </p>
+            <ol>
+              <li>
+                User is able to add nodes and link the output of one to the
+                input of another.
+              </li>
+              <li>
+                User is able to change a node's settings directly on the node.
+              </li>
+              <li>
+                User is able to pan, zoom, and fit the workflow to the window.
+              </li>
+              <li>
+                User is able to mute a node, or bypass it so that data passes
+                straight through.
+              </li>
+              <li>
+                User is able to switch between the classic node design and Nodes
+                2.0.
+              </li>
+            </ol>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <button popovertarget="node-search">
+              <img
+                src="screenshots/node-search.webp"
+                alt="Search results for the word upscale"
+                width="280"
+                height="185"
+              />
+            </button>
+            <div id="node-search" popover>
+              <button popovertarget="node-search" popovertargetaction="hide">
+                <img
+                  src="screenshots/node-search.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>Finding things</td>
+          <td>
+            <b>Node search</b>
+            <p>Opens with a double-click on an empty part of the canvas.</p>
+            <ol>
+              <li>User is able to find a node by typing part of its name.</li>
+              <li>
+                User is able to narrow the results by category, by source, or by
+                input and output type.
+              </li>
+              <li>
+                User is able to add the chosen node by pressing Enter and then
+                clicking where it should go.
+              </li>
+            </ol>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <button popovertarget="templates">
+              <img
+                src="screenshots/templates.webp"
+                alt="Grid of ready-made workflow templates"
+                width="280"
+                height="164"
+              />
+            </button>
+            <div id="templates" popover>
+              <button popovertarget="templates" popovertargetaction="hide">
+                <img
+                  src="screenshots/templates.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>Workflows</td>
+          <td>
+            <b>Templates</b>
+            <p>
+              Ready-made workflows. A crown marks the ones that run with paid
+              credits.
+            </p>
+            <ol>
+              <li>
+                User is able to browse templates by task, such as image, video
+                or 3D.
+              </li>
+              <li>
+                User is able to search them, or filter by model, by task and by
+                where they run.
+              </li>
+              <li>
+                User is able to see which models a template needs, and which of
+                them are already installed.
+              </li>
+              <li>
+                User is able to open a template as it is, or download its
+                missing models at the same time.
+              </li>
+            </ol>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <button popovertarget="run">
+              <img
+                src="screenshots/run.webp"
+                alt="A workflow running, with the active node outlined"
+                width="280"
+                height="188"
+              />
+            </button>
+            <div id="run" popover>
+              <button popovertarget="run" popovertargetaction="hide">
+                <img src="screenshots/run.webp" alt="Close" loading="lazy" />
+              </button>
+            </div>
+          </td>
+          <td>Running</td>
+          <td>
+            <b>Run and progress</b>
+            <ol>
+              <li>
+                User is able to run the workflow with the Run button or
+                Ctrl+Enter.
+              </li>
+              <li>User is able to set how many times it runs.</li>
+              <li>
+                User is able to have it run again after every change, or as soon
+                as the last run finishes.
+              </li>
+              <li>
+                User is able to follow the overall progress and see which node
+                is working.
+              </li>
+              <li>User is able to cancel the current run.</li>
+            </ol>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <button popovertarget="assets">
+              <img
+                src="screenshots/assets.webp"
+                alt="Panel with thumbnails of generated pictures"
+                width="179"
+                height="200"
+              />
+            </button>
+            <div id="assets" popover>
+              <button popovertarget="assets" popovertargetaction="hide">
+                <img src="screenshots/assets.webp" alt="Close" loading="lazy" />
+              </button>
+            </div>
+          </td>
+          <td>Results</td>
+          <td>
+            <b>Media assets</b>
+            <p>Opens from Assets in the left sidebar, or with the A key.</p>
+            <ol>
+              <li>
+                User is able to browse generated and imported files, and search
+                them by name.
+              </li>
+              <li>
+                User is able to switch between a list and small or large
+                pictures.
+              </li>
+              <li>User is able to view a file at full size or download it.</li>
+              <li>User is able to add a file to the workflow as a node.</li>
+              <li>User is able to open the workflow that made a file.</li>
+            </ol>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <button popovertarget="settings">
+              <img
+                src="screenshots/settings.webp"
+                alt="Settings dialog with a list of sections"
+                width="280"
+                height="164"
+              />
+            </button>
+            <div id="settings" popover>
+              <button popovertarget="settings" popovertargetaction="hide">
+                <img
+                  src="screenshots/settings.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>Settings</td>
+          <td>
+            <b>Settings</b>
+            <p>
+              Opens with the gear at the bottom of the left sidebar, or with
+              Ctrl+comma.
+            </p>
+            <ol>
+              <li>
+                User is able to search the settings or browse them by section.
+              </li>
+              <li>User is able to choose a colour theme.</li>
+              <li>User is able to change keyboard shortcuts.</li>
+              <li>User is able to turn extensions on or off.</li>
+            </ol>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </body>
+</html>
