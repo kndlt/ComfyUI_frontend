@@ -7,9 +7,11 @@
     <style>
       :root {
         color-scheme: light dark;
+        --line: light-dark(#d4d4d8, #3f3f46);
+        --muted: light-dark(#63636b, #a1a1aa);
       }
       body {
-        max-width: 1080px;
+        max-width: 1200px;
         margin: 2rem auto;
         padding: 0 1rem;
         font:
@@ -18,12 +20,13 @@
       }
       table {
         width: 100%;
+        margin-top: 1rem;
         border-collapse: collapse;
       }
       th,
       td {
         padding: 0.75rem;
-        border: 1px solid light-dark(#d4d4d8, #3f3f46);
+        border: 1px solid var(--line);
         text-align: left;
         vertical-align: top;
       }
@@ -32,21 +35,47 @@
         top: 0;
         background: light-dark(#f4f4f5, #27272a);
       }
-      td:first-child {
+      th:nth-child(2) {
         width: 280px;
-        text-align: center;
       }
-      td:nth-child(2) {
-        width: 12rem;
+      th:nth-child(3) {
+        width: 11rem;
       }
-      td p,
-      td ol {
+      tr {
+        scroll-margin-top: 3.5rem;
+      }
+      tr:target {
+        background: light-dark(#eff6ff, #172033);
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      p,
+      ol {
         margin: 0.25rem 0 0;
       }
-      td ol {
-        padding-left: 1.5rem;
+      ol {
+        padding: 0;
+        list-style: none;
+      }
+      li {
+        display: grid;
+        grid-template-columns: 4rem 1fr;
+      }
+      li ol {
+        grid-column: 2;
+      }
+      li span {
+        color: var(--muted);
       }
       button {
+        display: block;
+        margin: auto;
         padding: 0;
         border: 0;
         background: none;
@@ -56,7 +85,7 @@
         display: block;
         max-width: 100%;
         height: auto;
-        border: 1px solid light-dark(#d4d4d8, #3f3f46);
+        border: 1px solid var(--line);
         border-radius: 4px;
       }
       [popover] {
@@ -76,16 +105,25 @@
         max-height: 92vh;
         width: auto;
       }
-      @media (max-width: 640px) {
-        th,
+      @media (max-width: 700px) {
+        thead {
+          display: none;
+        }
+        tr,
         td {
-          padding: 0.5rem;
+          display: block;
         }
-        td:first-child {
-          width: 34%;
+        tr {
+          padding: 0.75rem 0;
+          border-top: 1px solid var(--line);
+          scroll-margin-top: 0;
         }
-        td:nth-child(2) {
-          width: 5.5rem;
+        td {
+          padding: 0.25rem 0;
+          border: 0;
+        }
+        td:empty {
+          display: none;
         }
       }
     </style>
@@ -97,16 +135,22 @@
       1.63.0. Click a screenshot to see it larger. Rows marked TODO still need
       to be written.
     </p>
+    <p>
+      Numbers read category, feature, ability: C.1.3 is the third ability of the
+      first feature in Canvas and nodes.
+    </p>
     <table>
       <thead>
         <tr>
+          <th>No.</th>
           <th>Screenshot (click for a quick look)</th>
           <th>Category</th>
           <th>Description</th>
         </tr>
       </thead>
       <tbody>
-        <tr>
+        <tr id="C.1">
+          <td><a href="#C.1">C.1</a></td>
           <td>
             <button popovertarget="node-canvas">
               <img
@@ -135,34 +179,38 @@
             </p>
             <ol>
               <li>
-                User is able to add nodes and link the output of one to the
-                input of another.
+                <span>C.1.1</span> User is able to add nodes and link the output
+                of one to the input of another.
               </li>
               <li>
-                User is able to change a node's settings directly on the node.
+                <span>C.1.2</span> User is able to change a node's settings
+                directly on the node.
               </li>
               <li>
-                User is able to pan, zoom, and fit the workflow to the window.
+                <span>C.1.3</span> User is able to pan, zoom, and fit the
+                workflow to the window.
               </li>
               <li>
-                User is able to mute a node, or bypass it so that data passes
-                straight through.
+                <span>C.1.4</span> User is able to mute a node, or bypass it so
+                that data passes straight through.
               </li>
               <li>
-                User is able to switch between the classic node design and Nodes
-                2.0.
+                <span>C.1.5</span> User is able to switch between the classic
+                node design and Nodes 2.0.
               </li>
             </ol>
           </td>
         </tr>
-        <tr>
+        <tr id="C.2">
+          <td><a href="#C.2">C.2</a></td>
           <td></td>
           <td>Canvas and nodes</td>
           <td>
             TODO: <b>Links</b>: line styles, hiding links, named links, reroutes
           </td>
         </tr>
-        <tr>
+        <tr id="C.3">
+          <td><a href="#C.3">C.3</a></td>
           <td></td>
           <td>Canvas and nodes</td>
           <td>
@@ -170,74 +218,94 @@
             pin, collapse
           </td>
         </tr>
-        <tr>
+        <tr id="C.4">
+          <td><a href="#C.4">C.4</a></td>
           <td></td>
           <td>Canvas and nodes</td>
           <td>
             TODO: <b>Selection toolbox</b>: the toolbar above selected nodes
           </td>
         </tr>
-        <tr>
+        <tr id="C.5">
+          <td><a href="#C.5">C.5</a></td>
           <td></td>
           <td>Canvas and nodes</td>
           <td>TODO: <b>Node menu</b>: right-click on a node</td>
         </tr>
-        <tr>
+        <tr id="C.6">
+          <td><a href="#C.6">C.6</a></td>
           <td></td>
           <td>Canvas and nodes</td>
-          <td>TODO: <b>Groups</b></td>
+          <td>TODO: <b>Properties panel</b>: settings for the selected node</td>
         </tr>
-        <tr>
-          <td></td>
-          <td>Canvas and nodes</td>
-          <td>TODO: <b>Notes</b>: plain and Markdown</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>Canvas and nodes</td>
-          <td>TODO: <b>Subgraphs</b>: several nodes packed into one</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>Canvas and nodes</td>
-          <td>TODO: <b>Minimap and zoom controls</b></td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>Canvas and nodes</td>
-          <td>TODO: <b>Undo and redo</b></td>
-        </tr>
-        <tr>
+        <tr id="C.7">
+          <td><a href="#C.7">C.7</a></td>
           <td></td>
           <td>Canvas and nodes</td>
           <td>TODO: <b>Copy and paste</b></td>
         </tr>
-        <tr>
+        <tr id="C.8">
+          <td><a href="#C.8">C.8</a></td>
+          <td></td>
+          <td>Canvas and nodes</td>
+          <td>TODO: <b>Undo and redo</b></td>
+        </tr>
+        <tr id="C.9">
+          <td><a href="#C.9">C.9</a></td>
+          <td></td>
+          <td>Canvas and nodes</td>
+          <td>TODO: <b>Groups</b></td>
+        </tr>
+        <tr id="C.10">
+          <td><a href="#C.10">C.10</a></td>
+          <td></td>
+          <td>Canvas and nodes</td>
+          <td>TODO: <b>Notes</b>: plain and Markdown</td>
+        </tr>
+        <tr id="C.11">
+          <td><a href="#C.11">C.11</a></td>
+          <td></td>
+          <td>Canvas and nodes</td>
+          <td>TODO: <b>Subgraphs</b>: several nodes packed into one</td>
+        </tr>
+        <tr id="C.12">
+          <td><a href="#C.12">C.12</a></td>
+          <td></td>
+          <td>Canvas and nodes</td>
+          <td>TODO: <b>Minimap and zoom controls</b></td>
+        </tr>
+        <tr id="C.13">
+          <td><a href="#C.13">C.13</a></td>
           <td></td>
           <td>Canvas and nodes</td>
           <td>TODO: <b>Mouse and touch controls</b></td>
         </tr>
-        <tr>
+        <tr id="C.14">
+          <td><a href="#C.14">C.14</a></td>
           <td></td>
           <td>Canvas and nodes</td>
           <td>TODO: <b>Focus mode</b>: hides the panels</td>
         </tr>
-        <tr>
+        <tr id="N.1">
+          <td><a href="#N.1">N.1</a></td>
           <td></td>
           <td>Node widgets</td>
           <td>TODO: <b>Text box</b>: one line or several</td>
         </tr>
-        <tr>
+        <tr id="N.2">
+          <td><a href="#N.2">N.2</a></td>
           <td></td>
           <td>Node widgets</td>
           <td>TODO: <b>Prompt helpers</b>: random choices and word weights</td>
         </tr>
-        <tr>
+        <tr id="N.3">
+          <td><a href="#N.3">N.3</a></td>
           <td></td>
           <td>Node widgets</td>
           <td>TODO: <b>Number box and slider</b></td>
         </tr>
-        <tr>
+        <tr id="N.4">
+          <td><a href="#N.4">N.4</a></td>
           <td></td>
           <td>Node widgets</td>
           <td>
@@ -245,122 +313,146 @@
             after each run
           </td>
         </tr>
-        <tr>
+        <tr id="N.5">
+          <td><a href="#N.5">N.5</a></td>
           <td></td>
           <td>Node widgets</td>
           <td>TODO: <b>On/off switch</b></td>
         </tr>
-        <tr>
+        <tr id="N.6">
+          <td><a href="#N.6">N.6</a></td>
           <td></td>
           <td>Node widgets</td>
           <td>TODO: <b>Drop-down list</b></td>
         </tr>
-        <tr>
+        <tr id="N.7">
+          <td><a href="#N.7">N.7</a></td>
           <td></td>
           <td>Node widgets</td>
           <td>TODO: <b>File and model picker</b></td>
         </tr>
-        <tr>
+        <tr id="N.8">
+          <td><a href="#N.8">N.8</a></td>
           <td></td>
           <td>Node widgets</td>
           <td>TODO: <b>Button</b></td>
         </tr>
-        <tr>
+        <tr id="N.9">
+          <td><a href="#N.9">N.9</a></td>
           <td></td>
           <td>Node widgets</td>
           <td>TODO: <b>Colour picker and colour list</b></td>
         </tr>
-        <tr>
-          <td></td>
-          <td>Node widgets</td>
-          <td>TODO: <b>Image upload and preview</b></td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>Node widgets</td>
-          <td>TODO: <b>Webcam capture</b></td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>Node widgets</td>
-          <td>TODO: <b>Image gallery</b></td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>Node widgets</td>
-          <td>TODO: <b>Image compare</b></td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>Node widgets</td>
-          <td>TODO: <b>Image crop</b></td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>Node widgets</td>
-          <td>TODO: <b>Bounding boxes</b></td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>Node widgets</td>
-          <td>TODO: <b>Painter</b></td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>Node widgets</td>
-          <td>TODO: <b>Curve editor</b></td>
-        </tr>
-        <tr>
+        <tr id="N.10">
+          <td><a href="#N.10">N.10</a></td>
           <td></td>
           <td>Node widgets</td>
           <td>TODO: <b>Range slider</b></td>
         </tr>
-        <tr>
+        <tr id="N.11">
+          <td><a href="#N.11">N.11</a></td>
           <td></td>
           <td>Node widgets</td>
-          <td>TODO: <b>Audio recorder and player</b></td>
+          <td>TODO: <b>Curve editor</b></td>
         </tr>
-        <tr>
+        <tr id="N.12">
+          <td><a href="#N.12">N.12</a></td>
           <td></td>
           <td>Node widgets</td>
-          <td>TODO: <b>Video trimming and joining</b></td>
+          <td>TODO: <b>Image upload and preview</b></td>
         </tr>
-        <tr>
+        <tr id="N.13">
+          <td><a href="#N.13">N.13</a></td>
           <td></td>
           <td>Node widgets</td>
-          <td>TODO: <b>3D view</b>: model, camera and lights</td>
+          <td>TODO: <b>Webcam capture</b></td>
         </tr>
-        <tr>
+        <tr id="N.14">
+          <td><a href="#N.14">N.14</a></td>
+          <td></td>
+          <td>Node widgets</td>
+          <td>TODO: <b>Image gallery</b></td>
+        </tr>
+        <tr id="N.15">
+          <td><a href="#N.15">N.15</a></td>
+          <td></td>
+          <td>Node widgets</td>
+          <td>TODO: <b>Image compare</b></td>
+        </tr>
+        <tr id="N.16">
+          <td><a href="#N.16">N.16</a></td>
+          <td></td>
+          <td>Node widgets</td>
+          <td>TODO: <b>Image crop</b></td>
+        </tr>
+        <tr id="N.17">
+          <td><a href="#N.17">N.17</a></td>
+          <td></td>
+          <td>Node widgets</td>
+          <td>TODO: <b>Bounding boxes</b></td>
+        </tr>
+        <tr id="N.18">
+          <td><a href="#N.18">N.18</a></td>
+          <td></td>
+          <td>Node widgets</td>
+          <td>TODO: <b>Painter</b></td>
+        </tr>
+        <tr id="N.19">
+          <td><a href="#N.19">N.19</a></td>
           <td></td>
           <td>Node widgets</td>
           <td>TODO: <b>Resolution preview</b></td>
         </tr>
-        <tr>
+        <tr id="N.20">
+          <td><a href="#N.20">N.20</a></td>
+          <td></td>
+          <td>Node widgets</td>
+          <td>TODO: <b>Audio recorder and player</b></td>
+        </tr>
+        <tr id="N.21">
+          <td><a href="#N.21">N.21</a></td>
+          <td></td>
+          <td>Node widgets</td>
+          <td>TODO: <b>Video trimming and joining</b></td>
+        </tr>
+        <tr id="N.22">
+          <td><a href="#N.22">N.22</a></td>
+          <td></td>
+          <td>Node widgets</td>
+          <td>TODO: <b>3D view</b>: model, camera and lights</td>
+        </tr>
+        <tr id="N.23">
+          <td><a href="#N.23">N.23</a></td>
           <td></td>
           <td>Node widgets</td>
           <td>TODO: <b>Markdown and text preview</b></td>
         </tr>
-        <tr>
+        <tr id="N.24">
+          <td><a href="#N.24">N.24</a></td>
           <td></td>
           <td>Node widgets</td>
           <td>TODO: <b>Chart</b></td>
         </tr>
-        <tr>
+        <tr id="N.25">
+          <td><a href="#N.25">N.25</a></td>
           <td></td>
           <td>Node widgets</td>
           <td>TODO: <b>Chat</b></td>
         </tr>
-        <tr>
+        <tr id="N.26">
+          <td><a href="#N.26">N.26</a></td>
           <td></td>
           <td>Node widgets</td>
           <td>TODO: <b>Repeating input rows</b></td>
         </tr>
-        <tr>
+        <tr id="N.27">
+          <td><a href="#N.27">N.27</a></td>
           <td></td>
           <td>Node widgets</td>
           <td>TODO: <b>Widgets as inputs</b>: feeding a widget from a link</td>
         </tr>
-        <tr>
+        <tr id="F.1">
+          <td><a href="#F.1">F.1</a></td>
           <td>
             <button popovertarget="node-search">
               <img
@@ -385,29 +477,35 @@
             <b>Node search</b>
             <p>Opens with a double-click on an empty part of the canvas.</p>
             <ol>
-              <li>User is able to find a node by typing part of its name.</li>
               <li>
-                User is able to narrow the results by category, by source, or by
-                input and output type.
+                <span>F.1.1</span> User is able to find a node by typing part of
+                its name.
               </li>
               <li>
-                User is able to add the chosen node by pressing Enter and then
-                clicking where it should go.
+                <span>F.1.2</span> User is able to narrow the results by
+                category, by source, or by input and output type.
+              </li>
+              <li>
+                <span>F.1.3</span> User is able to add the chosen node by
+                pressing Enter and then clicking where it should go.
               </li>
             </ol>
           </td>
         </tr>
-        <tr>
+        <tr id="F.2">
+          <td><a href="#F.2">F.2</a></td>
           <td></td>
           <td>Finding nodes and models</td>
           <td>TODO: <b>Node library</b></td>
         </tr>
-        <tr>
+        <tr id="F.3">
+          <td><a href="#F.3">F.3</a></td>
           <td></td>
           <td>Finding nodes and models</td>
           <td>TODO: <b>Model library</b></td>
         </tr>
-        <tr>
+        <tr id="F.4">
+          <td><a href="#F.4">F.4</a></td>
           <td></td>
           <td>Finding nodes and models</td>
           <td>
@@ -415,7 +513,8 @@
             server allows it
           </td>
         </tr>
-        <tr>
+        <tr id="W.1">
+          <td><a href="#W.1">W.1</a></td>
           <td>
             <button popovertarget="templates">
               <img
@@ -444,50 +543,56 @@
             </p>
             <ol>
               <li>
-                User is able to browse templates by task, such as image, video
-                or 3D.
+                <span>W.1.1</span> User is able to browse templates by task,
+                such as image, video or 3D.
               </li>
               <li>
-                User is able to search them, or filter by model, by task and by
-                where they run.
+                <span>W.1.2</span> User is able to search them, or filter by
+                model, by task and by where they run.
               </li>
               <li>
-                User is able to see which models a template needs, and which of
-                them are already installed.
+                <span>W.1.3</span> User is able to see which models a template
+                needs, and which of them are already installed.
               </li>
               <li>
-                User is able to open a template as it is, or download its
-                missing models at the same time.
+                <span>W.1.4</span> User is able to open a template as it is, or
+                download its missing models at the same time.
               </li>
             </ol>
           </td>
         </tr>
-        <tr>
+        <tr id="W.2">
+          <td><a href="#W.2">W.2</a></td>
           <td></td>
           <td>Workflows</td>
           <td>TODO: <b>Start screen</b></td>
         </tr>
-        <tr>
+        <tr id="W.3">
+          <td><a href="#W.3">W.3</a></td>
           <td></td>
           <td>Workflows</td>
           <td>TODO: <b>Workflow tabs</b></td>
         </tr>
-        <tr>
+        <tr id="W.4">
+          <td><a href="#W.4">W.4</a></td>
           <td></td>
           <td>Workflows</td>
           <td>TODO: <b>Workflows sidebar</b>: saved and open workflows</td>
         </tr>
-        <tr>
+        <tr id="W.5">
+          <td><a href="#W.5">W.5</a></td>
           <td></td>
           <td>Workflows</td>
           <td>TODO: <b>Save, open and export</b>: JSON, API format, picture</td>
         </tr>
-        <tr>
+        <tr id="W.6">
+          <td><a href="#W.6">W.6</a></td>
           <td></td>
           <td>Workflows</td>
           <td>TODO: <b>Automatic drafts</b></td>
         </tr>
-        <tr>
+        <tr id="W.7">
+          <td><a href="#W.7">W.7</a></td>
           <td></td>
           <td>Workflows</td>
           <td>
@@ -495,7 +600,8 @@
             get its workflow back
           </td>
         </tr>
-        <tr>
+        <tr id="RU.1">
+          <td><a href="#RU.1">RU.1</a></td>
           <td>
             <button popovertarget="run">
               <img
@@ -516,45 +622,54 @@
             <b>Run and progress</b>
             <ol>
               <li>
-                User is able to run the workflow with the Run button or
-                Ctrl+Enter.
-              </li>
-              <li>User is able to set how many times it runs.</li>
-              <li>
-                User is able to have it run again after every change, or as soon
-                as the last run finishes.
+                <span>RU.1.1</span> User is able to run the workflow with the
+                Run button or Ctrl+Enter.
               </li>
               <li>
-                User is able to follow the overall progress and see which node
-                is working.
+                <span>RU.1.2</span> User is able to set how many times it runs.
               </li>
-              <li>User is able to cancel the current run.</li>
+              <li>
+                <span>RU.1.3</span> User is able to have it run again after
+                every change, or as soon as the last run finishes.
+              </li>
+              <li>
+                <span>RU.1.4</span> User is able to follow the overall progress
+                and see which node is working.
+              </li>
+              <li>
+                <span>RU.1.5</span> User is able to cancel the current run.
+              </li>
             </ol>
           </td>
         </tr>
-        <tr>
-          <td></td>
-          <td>Running</td>
-          <td>TODO: <b>Job queue and history</b></td>
-        </tr>
-        <tr>
+        <tr id="RU.2">
+          <td><a href="#RU.2">RU.2</a></td>
           <td></td>
           <td>Running</td>
           <td>
             TODO: <b>Run part of a workflow</b>: only the selected output nodes
           </td>
         </tr>
-        <tr>
+        <tr id="RU.3">
+          <td><a href="#RU.3">RU.3</a></td>
+          <td></td>
+          <td>Running</td>
+          <td>TODO: <b>Job queue and history</b></td>
+        </tr>
+        <tr id="RU.4">
+          <td><a href="#RU.4">RU.4</a></td>
           <td></td>
           <td>Running</td>
           <td>TODO: <b>Live previews</b></td>
         </tr>
-        <tr>
+        <tr id="RU.5">
+          <td><a href="#RU.5">RU.5</a></td>
           <td></td>
           <td>Running</td>
           <td>TODO: <b>Free up memory</b>: unload models</td>
         </tr>
-        <tr>
+        <tr id="RE.1">
+          <td><a href="#RE.1">RE.1</a></td>
           <td>
             <button popovertarget="assets">
               <img
@@ -576,90 +691,126 @@
             <p>Opens from Assets in the left sidebar, or with the A key.</p>
             <ol>
               <li>
-                User is able to browse generated and imported files, and search
-                them by name.
+                <span>RE.1.1</span> User is able to browse generated and
+                imported files, and search them by name.
               </li>
               <li>
-                User is able to switch between a list and small or large
-                pictures.
+                <span>RE.1.2</span> User is able to switch between a list and
+                small or large pictures.
               </li>
-              <li>User is able to view a file at full size or download it.</li>
-              <li>User is able to add a file to the workflow as a node.</li>
-              <li>User is able to open the workflow that made a file.</li>
+              <li>
+                <span>RE.1.3</span> User is able to view a file at full size or
+                download it.
+              </li>
+              <li>
+                <span>RE.1.4</span> User is able to add a file to the workflow
+                as a node.
+              </li>
+              <li>
+                <span>RE.1.5</span> User is able to open the workflow that made
+                a file.
+              </li>
             </ol>
           </td>
         </tr>
-        <tr>
+        <tr id="RE.2">
+          <td><a href="#RE.2">RE.2</a></td>
           <td></td>
           <td>Results</td>
           <td>TODO: <b>Image viewer</b></td>
         </tr>
-        <tr>
+        <tr id="RE.3">
+          <td><a href="#RE.3">RE.3</a></td>
           <td></td>
           <td>Results</td>
           <td>TODO: <b>HDR viewer</b></td>
         </tr>
-        <tr>
+        <tr id="ED.1">
+          <td><a href="#ED.1">ED.1</a></td>
           <td></td>
           <td>Editors</td>
           <td>TODO: <b>Mask editor</b></td>
         </tr>
-        <tr>
+        <tr id="ED.2">
+          <td><a href="#ED.2">ED.2</a></td>
           <td></td>
           <td>Editors</td>
           <td>TODO: <b>Layer editor</b>: called Compositor in the app</td>
         </tr>
-        <tr>
+        <tr id="ED.3">
+          <td><a href="#ED.3">ED.3</a></td>
           <td></td>
           <td>Editors</td>
           <td>TODO: <b>3D viewer</b>: marked beta</td>
         </tr>
-        <tr>
+        <tr id="ED.4">
+          <td><a href="#ED.4">ED.4</a></td>
           <td></td>
           <td>Editors</td>
           <td>TODO: <b>Text editor</b>: a larger view for prompts</td>
         </tr>
-        <tr>
+        <tr id="AP.1">
+          <td><a href="#AP.1">AP.1</a></td>
           <td></td>
           <td>App mode</td>
           <td>TODO: <b>Using a workflow as an app</b></td>
         </tr>
-        <tr>
+        <tr id="AP.2">
+          <td><a href="#AP.2">AP.2</a></td>
           <td></td>
           <td>App mode</td>
           <td>TODO: <b>App builder</b></td>
         </tr>
-        <tr>
+        <tr id="AP.3">
+          <td><a href="#AP.3">AP.3</a></td>
           <td></td>
           <td>App mode</td>
           <td>TODO: <b>Apps sidebar</b></td>
         </tr>
-        <tr>
+        <tr id="AI.1">
+          <td><a href="#AI.1">AI.1</a></td>
+          <td></td>
+          <td>AI agents</td>
+          <td>TODO: <b>Agent panel</b>: a chat that can edit the workflow</td>
+        </tr>
+        <tr id="AI.2">
+          <td><a href="#AI.2">AI.2</a></td>
+          <td></td>
+          <td>AI agents</td>
+          <td>TODO: <b>Connecting an outside agent</b>: through Comfy MCP</td>
+        </tr>
+        <tr id="ER.1">
+          <td><a href="#ER.1">ER.1</a></td>
           <td></td>
           <td>Errors and help</td>
           <td>TODO: <b>Issues panel</b></td>
         </tr>
-        <tr>
+        <tr id="ER.2">
+          <td><a href="#ER.2">ER.2</a></td>
           <td></td>
           <td>Errors and help</td>
           <td>TODO: <b>Missing nodes and models</b></td>
         </tr>
-        <tr>
+        <tr id="ER.3">
+          <td><a href="#ER.3">ER.3</a></td>
           <td></td>
           <td>Errors and help</td>
           <td>TODO: <b>Node help</b></td>
         </tr>
-        <tr>
+        <tr id="ER.4">
+          <td><a href="#ER.4">ER.4</a></td>
           <td></td>
           <td>Errors and help</td>
           <td>TODO: <b>Help center</b></td>
         </tr>
-        <tr>
+        <tr id="ER.5">
+          <td><a href="#ER.5">ER.5</a></td>
           <td></td>
           <td>Errors and help</td>
           <td>TODO: <b>Logs and terminal</b></td>
         </tr>
-        <tr>
+        <tr id="S.1">
+          <td><a href="#S.1">S.1</a></td>
           <td>
             <button popovertarget="settings">
               <img
@@ -688,40 +839,45 @@
             </p>
             <ol>
               <li>
-                User is able to search the settings or browse them by section.
+                <span>S.1.1</span> User is able to search the settings or browse
+                them by section.
               </li>
-              <li>User is able to choose a colour theme.</li>
-              <li>User is able to change keyboard shortcuts.</li>
-              <li>User is able to turn extensions on or off.</li>
+              <li><span>S.1.2</span> User is able to choose a colour theme.</li>
+              <li>
+                <span>S.1.3</span> User is able to change keyboard shortcuts.
+              </li>
+              <li>
+                <span>S.1.4</span> User is able to turn extensions on or off.
+              </li>
             </ol>
           </td>
         </tr>
-        <tr>
-          <td></td>
-          <td>Settings</td>
-          <td>TODO: <b>Properties panel</b>: settings for the selected node</td>
-        </tr>
-        <tr>
+        <tr id="S.2">
+          <td><a href="#S.2">S.2</a></td>
           <td></td>
           <td>Settings</td>
           <td>TODO: <b>Colour themes</b></td>
         </tr>
-        <tr>
+        <tr id="S.3">
+          <td><a href="#S.3">S.3</a></td>
           <td></td>
           <td>Settings</td>
           <td>TODO: <b>Keyboard shortcuts</b></td>
         </tr>
-        <tr>
+        <tr id="S.4">
+          <td><a href="#S.4">S.4</a></td>
           <td></td>
           <td>Settings</td>
           <td>TODO: <b>Languages</b></td>
         </tr>
-        <tr>
+        <tr id="EX.1">
+          <td><a href="#EX.1">EX.1</a></td>
           <td></td>
           <td>Extending the app</td>
           <td>TODO: <b>Turning extensions on and off</b></td>
         </tr>
-        <tr>
+        <tr id="EX.2">
+          <td><a href="#EX.2">EX.2</a></td>
           <td></td>
           <td>Extending the app</td>
           <td>
@@ -729,65 +885,65 @@
             and widgets
           </td>
         </tr>
-        <tr>
+        <tr id="AC.1">
+          <td><a href="#AC.1">AC.1</a></td>
           <td></td>
           <td>Accounts and cloud</td>
           <td>TODO: <b>Sign-in</b></td>
         </tr>
-        <tr>
+        <tr id="AC.2">
+          <td><a href="#AC.2">AC.2</a></td>
           <td></td>
           <td>Accounts and cloud</td>
           <td>TODO: <b>Partner nodes and credits</b></td>
         </tr>
-        <tr>
+        <tr id="AC.3">
+          <td><a href="#AC.3">AC.3</a></td>
           <td></td>
           <td>Accounts and cloud</td>
           <td>TODO: <b>Plans and billing</b></td>
         </tr>
-        <tr>
-          <td></td>
-          <td>Accounts and cloud</td>
-          <td>TODO: <b>Team workspaces</b></td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>Accounts and cloud</td>
-          <td>TODO: <b>Cloud projects</b></td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>Accounts and cloud</td>
-          <td>TODO: <b>Sharing a workflow</b></td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>Accounts and cloud</td>
-          <td>TODO: <b>Publishing to Comfy Workflows</b></td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>Accounts and cloud</td>
-          <td>TODO: <b>Running on Comfy Cloud</b></td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>Accounts and cloud</td>
-          <td>TODO: <b>Deploying to the Comfy API</b></td>
-        </tr>
-        <tr>
+        <tr id="AC.4">
+          <td><a href="#AC.4">AC.4</a></td>
           <td></td>
           <td>Accounts and cloud</td>
           <td>TODO: <b>API keys and secrets</b></td>
         </tr>
-        <tr>
+        <tr id="AC.5">
+          <td><a href="#AC.5">AC.5</a></td>
           <td></td>
-          <td>AI agents</td>
-          <td>TODO: <b>Agent panel</b>: a chat that can edit the workflow</td>
+          <td>Accounts and cloud</td>
+          <td>TODO: <b>Team workspaces</b></td>
         </tr>
-        <tr>
+        <tr id="AC.6">
+          <td><a href="#AC.6">AC.6</a></td>
           <td></td>
-          <td>AI agents</td>
-          <td>TODO: <b>Connecting an outside agent</b>: through Comfy MCP</td>
+          <td>Accounts and cloud</td>
+          <td>TODO: <b>Cloud projects</b></td>
+        </tr>
+        <tr id="AC.7">
+          <td><a href="#AC.7">AC.7</a></td>
+          <td></td>
+          <td>Accounts and cloud</td>
+          <td>TODO: <b>Sharing a workflow</b></td>
+        </tr>
+        <tr id="AC.8">
+          <td><a href="#AC.8">AC.8</a></td>
+          <td></td>
+          <td>Accounts and cloud</td>
+          <td>TODO: <b>Publishing to Comfy Workflows</b></td>
+        </tr>
+        <tr id="AC.9">
+          <td><a href="#AC.9">AC.9</a></td>
+          <td></td>
+          <td>Accounts and cloud</td>
+          <td>TODO: <b>Running on Comfy Cloud</b></td>
+        </tr>
+        <tr id="AC.10">
+          <td><a href="#AC.10">AC.10</a></td>
+          <td></td>
+          <td>Accounts and cloud</td>
+          <td>TODO: <b>Deploying to the Comfy API</b></td>
         </tr>
       </tbody>
     </table>
