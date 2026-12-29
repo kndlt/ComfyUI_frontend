@@ -8,7 +8,6 @@
       :root {
         color-scheme: light dark;
         --line: light-dark(#d4d4d8, #3f3f46);
-        --muted: light-dark(#63636b, #a1a1aa);
       }
       body {
         max-width: 1200px;
@@ -35,11 +34,14 @@
         top: 0;
         background: light-dark(#f4f4f5, #27272a);
       }
+      th:nth-child(1) {
+        width: 5rem;
+      }
       th:nth-child(2) {
         width: 280px;
       }
-      th:nth-child(3) {
-        width: 11rem;
+      th:nth-child(4) {
+        width: 9rem;
       }
       tr {
         scroll-margin-top: 3.5rem;
@@ -55,23 +57,8 @@
       a:hover {
         text-decoration: underline;
       }
-      p,
-      ol {
+      p {
         margin: 0.25rem 0 0;
-      }
-      ol {
-        padding: 0;
-        list-style: none;
-      }
-      li {
-        display: grid;
-        grid-template-columns: 4rem 1fr;
-      }
-      li ol {
-        grid-column: 2;
-      }
-      li span {
-        color: var(--muted);
       }
       button {
         display: block;
@@ -131,339 +118,192 @@
   <body>
     <h1>ComfyUI frontend features</h1>
     <p>
-      A sample list of what the ComfyUI frontend can do, taken from version
-      1.63.0. Click a screenshot to see it larger. Rows marked TODO still need
-      to be written.
+      What a user can do in the ComfyUI frontend, version 1.63.0, one ability
+      per row. So far 130 rows in 23 categories. 90 still need a description and
+      50 still need a screenshot.
     </p>
     <p>
-      Numbers read category, feature, ability: C.1.3 is the third ability of the
-      first feature in Canvas and nodes.
+      Numbers read category, area, feature, ability. Click a screenshot to see
+      it larger.
     </p>
     <table>
       <thead>
         <tr>
           <th>No.</th>
-          <th>Screenshot (click for a quick look)</th>
+          <th>Screenshot</th>
+          <th>Feature</th>
           <th>Category</th>
-          <th>Description</th>
         </tr>
       </thead>
       <tbody>
-        <tr id="C.1">
-          <td><a href="#C.1">C.1</a></td>
+        <tr id="C.1.1.1">
+          <td><a href="#C.1.1.1">C.1.1.1</a></td>
+          <td>TODO</td>
           <td>
-            <button popovertarget="node-canvas">
+            <b>Pan</b>
+            <p>
+              User is able to move around the workflow by dragging the canvas.
+            </p>
+          </td>
+          <td>Canvas</td>
+        </tr>
+        <tr id="C.1.1.2">
+          <td><a href="#C.1.1.2">C.1.1.2</a></td>
+          <td>
+            <button popovertarget="C.1.1.2-large">
               <img
-                src="screenshots/node-canvas.webp"
-                alt="Nodes joined by coloured links on the canvas"
-                width="278"
-                height="200"
+                src="screenshots/zoom-controls.webp"
+                alt="Zoom"
+                width="280"
+                height="55"
+                loading="lazy"
               />
             </button>
-            <div id="node-canvas" popover>
-              <button popovertarget="node-canvas" popovertargetaction="hide">
+            <div id="C.1.1.2-large" popover>
+              <button popovertarget="C.1.1.2-large" popovertargetaction="hide">
                 <img
-                  src="screenshots/node-canvas.webp"
+                  src="screenshots/zoom-controls.webp"
                   alt="Close"
                   loading="lazy"
                 />
               </button>
             </div>
           </td>
-          <td>Canvas and nodes</td>
           <td>
-            <b>Node canvas</b>
-            <p>
-              Shown with Nodes 2.0, the newer node design. It is experimental
-              and off by default on a self-hosted install.
-            </p>
-            <ol>
-              <li>
-                <span>C.1.1</span> User is able to add nodes and link the output
-                of one to the input of another.
-              </li>
-              <li>
-                <span>C.1.2</span> User is able to change a node's settings
-                directly on the node.
-              </li>
-              <li>
-                <span>C.1.3</span> User is able to pan, zoom, and fit the
-                workflow to the window.
-              </li>
-              <li>
-                <span>C.1.4</span> User is able to mute a node, or bypass it so
-                that data passes straight through.
-              </li>
-              <li>
-                <span>C.1.5</span> User is able to switch between the classic
-                node design and Nodes 2.0.
-              </li>
-            </ol>
+            <b>Zoom</b>
+            <p>User is able to zoom in and out.</p>
           </td>
+          <td>Canvas</td>
         </tr>
-        <tr id="C.2">
-          <td><a href="#C.2">C.2</a></td>
-          <td></td>
-          <td>Canvas and nodes</td>
+        <tr id="C.1.1.3">
+          <td><a href="#C.1.1.3">C.1.1.3</a></td>
           <td>
-            TODO: <b>Links</b>: line styles, hiding links, named links, reroutes
-          </td>
-        </tr>
-        <tr id="C.3">
-          <td><a href="#C.3">C.3</a></td>
-          <td></td>
-          <td>Canvas and nodes</td>
-          <td>
-            TODO: <b>Selecting and arranging nodes</b>: move, resize, align,
-            pin, collapse
-          </td>
-        </tr>
-        <tr id="C.4">
-          <td><a href="#C.4">C.4</a></td>
-          <td></td>
-          <td>Canvas and nodes</td>
-          <td>
-            TODO: <b>Selection toolbox</b>: the toolbar above selected nodes
-          </td>
-        </tr>
-        <tr id="C.5">
-          <td><a href="#C.5">C.5</a></td>
-          <td></td>
-          <td>Canvas and nodes</td>
-          <td>TODO: <b>Node menu</b>: right-click on a node</td>
-        </tr>
-        <tr id="C.6">
-          <td><a href="#C.6">C.6</a></td>
-          <td></td>
-          <td>Canvas and nodes</td>
-          <td>TODO: <b>Properties panel</b>: settings for the selected node</td>
-        </tr>
-        <tr id="C.7">
-          <td><a href="#C.7">C.7</a></td>
-          <td></td>
-          <td>Canvas and nodes</td>
-          <td>TODO: <b>Copy and paste</b></td>
-        </tr>
-        <tr id="C.8">
-          <td><a href="#C.8">C.8</a></td>
-          <td></td>
-          <td>Canvas and nodes</td>
-          <td>TODO: <b>Undo and redo</b></td>
-        </tr>
-        <tr id="C.9">
-          <td><a href="#C.9">C.9</a></td>
-          <td></td>
-          <td>Canvas and nodes</td>
-          <td>TODO: <b>Groups</b></td>
-        </tr>
-        <tr id="C.10">
-          <td><a href="#C.10">C.10</a></td>
-          <td></td>
-          <td>Canvas and nodes</td>
-          <td>TODO: <b>Notes</b>: plain and Markdown</td>
-        </tr>
-        <tr id="C.11">
-          <td><a href="#C.11">C.11</a></td>
-          <td></td>
-          <td>Canvas and nodes</td>
-          <td>TODO: <b>Subgraphs</b>: several nodes packed into one</td>
-        </tr>
-        <tr id="C.12">
-          <td><a href="#C.12">C.12</a></td>
-          <td></td>
-          <td>Canvas and nodes</td>
-          <td>TODO: <b>Minimap and zoom controls</b></td>
-        </tr>
-        <tr id="C.13">
-          <td><a href="#C.13">C.13</a></td>
-          <td></td>
-          <td>Canvas and nodes</td>
-          <td>TODO: <b>Mouse and touch controls</b></td>
-        </tr>
-        <tr id="C.14">
-          <td><a href="#C.14">C.14</a></td>
-          <td></td>
-          <td>Canvas and nodes</td>
-          <td>TODO: <b>Focus mode</b>: hides the panels</td>
-        </tr>
-        <tr id="N.1">
-          <td><a href="#N.1">N.1</a></td>
-          <td></td>
-          <td>Node widgets</td>
-          <td>TODO: <b>Text box</b>: one line or several</td>
-        </tr>
-        <tr id="N.2">
-          <td><a href="#N.2">N.2</a></td>
-          <td></td>
-          <td>Node widgets</td>
-          <td>TODO: <b>Prompt helpers</b>: random choices and word weights</td>
-        </tr>
-        <tr id="N.3">
-          <td><a href="#N.3">N.3</a></td>
-          <td></td>
-          <td>Node widgets</td>
-          <td>TODO: <b>Number box and slider</b></td>
-        </tr>
-        <tr id="N.4">
-          <td><a href="#N.4">N.4</a></td>
-          <td></td>
-          <td>Node widgets</td>
-          <td>
-            TODO: <b>Seed control</b>: fixed, counting up or down, or random
-            after each run
-          </td>
-        </tr>
-        <tr id="N.5">
-          <td><a href="#N.5">N.5</a></td>
-          <td></td>
-          <td>Node widgets</td>
-          <td>TODO: <b>On/off switch</b></td>
-        </tr>
-        <tr id="N.6">
-          <td><a href="#N.6">N.6</a></td>
-          <td></td>
-          <td>Node widgets</td>
-          <td>TODO: <b>Drop-down list</b></td>
-        </tr>
-        <tr id="N.7">
-          <td><a href="#N.7">N.7</a></td>
-          <td></td>
-          <td>Node widgets</td>
-          <td>TODO: <b>File and model picker</b></td>
-        </tr>
-        <tr id="N.8">
-          <td><a href="#N.8">N.8</a></td>
-          <td></td>
-          <td>Node widgets</td>
-          <td>TODO: <b>Button</b></td>
-        </tr>
-        <tr id="N.9">
-          <td><a href="#N.9">N.9</a></td>
-          <td></td>
-          <td>Node widgets</td>
-          <td>TODO: <b>Colour picker and colour list</b></td>
-        </tr>
-        <tr id="N.10">
-          <td><a href="#N.10">N.10</a></td>
-          <td></td>
-          <td>Node widgets</td>
-          <td>TODO: <b>Range slider</b></td>
-        </tr>
-        <tr id="N.11">
-          <td><a href="#N.11">N.11</a></td>
-          <td></td>
-          <td>Node widgets</td>
-          <td>TODO: <b>Curve editor</b></td>
-        </tr>
-        <tr id="N.12">
-          <td><a href="#N.12">N.12</a></td>
-          <td></td>
-          <td>Node widgets</td>
-          <td>TODO: <b>Image upload and preview</b></td>
-        </tr>
-        <tr id="N.13">
-          <td><a href="#N.13">N.13</a></td>
-          <td></td>
-          <td>Node widgets</td>
-          <td>TODO: <b>Webcam capture</b></td>
-        </tr>
-        <tr id="N.14">
-          <td><a href="#N.14">N.14</a></td>
-          <td></td>
-          <td>Node widgets</td>
-          <td>TODO: <b>Image gallery</b></td>
-        </tr>
-        <tr id="N.15">
-          <td><a href="#N.15">N.15</a></td>
-          <td></td>
-          <td>Node widgets</td>
-          <td>TODO: <b>Image compare</b></td>
-        </tr>
-        <tr id="N.16">
-          <td><a href="#N.16">N.16</a></td>
-          <td></td>
-          <td>Node widgets</td>
-          <td>TODO: <b>Image crop</b></td>
-        </tr>
-        <tr id="N.17">
-          <td><a href="#N.17">N.17</a></td>
-          <td></td>
-          <td>Node widgets</td>
-          <td>TODO: <b>Bounding boxes</b></td>
-        </tr>
-        <tr id="N.18">
-          <td><a href="#N.18">N.18</a></td>
-          <td></td>
-          <td>Node widgets</td>
-          <td>TODO: <b>Painter</b></td>
-        </tr>
-        <tr id="N.19">
-          <td><a href="#N.19">N.19</a></td>
-          <td></td>
-          <td>Node widgets</td>
-          <td>TODO: <b>Resolution preview</b></td>
-        </tr>
-        <tr id="N.20">
-          <td><a href="#N.20">N.20</a></td>
-          <td></td>
-          <td>Node widgets</td>
-          <td>TODO: <b>Audio recorder and player</b></td>
-        </tr>
-        <tr id="N.21">
-          <td><a href="#N.21">N.21</a></td>
-          <td></td>
-          <td>Node widgets</td>
-          <td>TODO: <b>Video trimming and joining</b></td>
-        </tr>
-        <tr id="N.22">
-          <td><a href="#N.22">N.22</a></td>
-          <td></td>
-          <td>Node widgets</td>
-          <td>TODO: <b>3D view</b>: model, camera and lights</td>
-        </tr>
-        <tr id="N.23">
-          <td><a href="#N.23">N.23</a></td>
-          <td></td>
-          <td>Node widgets</td>
-          <td>TODO: <b>Markdown and text preview</b></td>
-        </tr>
-        <tr id="N.24">
-          <td><a href="#N.24">N.24</a></td>
-          <td></td>
-          <td>Node widgets</td>
-          <td>TODO: <b>Chart</b></td>
-        </tr>
-        <tr id="N.25">
-          <td><a href="#N.25">N.25</a></td>
-          <td></td>
-          <td>Node widgets</td>
-          <td>TODO: <b>Chat</b></td>
-        </tr>
-        <tr id="N.26">
-          <td><a href="#N.26">N.26</a></td>
-          <td></td>
-          <td>Node widgets</td>
-          <td>TODO: <b>Repeating input rows</b></td>
-        </tr>
-        <tr id="N.27">
-          <td><a href="#N.27">N.27</a></td>
-          <td></td>
-          <td>Node widgets</td>
-          <td>TODO: <b>Widgets as inputs</b>: feeding a widget from a link</td>
-        </tr>
-        <tr id="F.1">
-          <td><a href="#F.1">F.1</a></td>
-          <td>
-            <button popovertarget="node-search">
+            <button popovertarget="C.1.1.3-large">
               <img
-                src="screenshots/node-search.webp"
-                alt="Search results for the word upscale"
+                src="screenshots/zoom-controls.webp"
+                alt="Fit to window"
                 width="280"
-                height="185"
+                height="55"
+                loading="lazy"
               />
             </button>
-            <div id="node-search" popover>
-              <button popovertarget="node-search" popovertargetaction="hide">
+            <div id="C.1.1.3-large" popover>
+              <button popovertarget="C.1.1.3-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/zoom-controls.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Fit to window</b>
+            <p>User is able to fit the whole workflow to the window.</p>
+          </td>
+          <td>Canvas</td>
+        </tr>
+        <tr id="C.1.2.1">
+          <td><a href="#C.1.2.1">C.1.2.1</a></td>
+          <td>
+            <button popovertarget="C.1.2.1-large">
+              <img
+                src="screenshots/minimap.webp"
+                alt="Minimap"
+                width="280"
+                height="163"
+                loading="lazy"
+              />
+            </button>
+            <div id="C.1.2.1-large" popover>
+              <button popovertarget="C.1.2.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/minimap.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>TODO: <b>Minimap</b></td>
+          <td>Canvas</td>
+        </tr>
+        <tr id="C.1.3.1">
+          <td><a href="#C.1.3.1">C.1.3.1</a></td>
+          <td>TODO</td>
+          <td>
+            TODO: <b>Mouse and touch controls</b>
+            <p>navigation modes, trackpad and touch</p>
+          </td>
+          <td>Canvas</td>
+        </tr>
+        <tr id="C.2.1.1">
+          <td><a href="#C.2.1.1">C.2.1.1</a></td>
+          <td>
+            <button popovertarget="C.2.1.1-large">
+              <img
+                src="screenshots/nodes-2-switch.webp"
+                alt="Switch the node design"
+                width="280"
+                height="179"
+                loading="lazy"
+              />
+            </button>
+            <div id="C.2.1.1-large" popover>
+              <button popovertarget="C.2.1.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/nodes-2-switch.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Switch the node design</b>
+            <p>
+              User is able to switch between the classic node design and Nodes
+              2.0, the newer one. Nodes 2.0 is experimental and off by default
+              on a self-hosted install.
+            </p>
+          </td>
+          <td>Canvas</td>
+        </tr>
+        <tr id="C.2.2.1">
+          <td><a href="#C.2.2.1">C.2.2.1</a></td>
+          <td>TODO</td>
+          <td>
+            TODO: <b>Focus mode</b>
+            <p>hides the panels</p>
+          </td>
+          <td>Canvas</td>
+        </tr>
+        <tr id="C.3.1.1">
+          <td><a href="#C.3.1.1">C.3.1.1</a></td>
+          <td>TODO</td>
+          <td>TODO: <b>Undo and redo</b></td>
+          <td>Canvas</td>
+        </tr>
+        <tr id="C.3.2.1">
+          <td><a href="#C.3.2.1">C.3.2.1</a></td>
+          <td>TODO</td>
+          <td>TODO: <b>Copy and paste</b></td>
+          <td>Canvas</td>
+        </tr>
+        <tr id="N.1.1.1">
+          <td><a href="#N.1.1.1">N.1.1.1</a></td>
+          <td>
+            <button popovertarget="N.1.1.1-large">
+              <img
+                src="screenshots/node-search.webp"
+                alt="Search by name"
+                width="280"
+                height="161"
+                loading="lazy"
+              />
+            </button>
+            <div id="N.1.1.1-large" popover>
+              <button popovertarget="N.1.1.1-large" popovertargetaction="hide">
                 <img
                   src="screenshots/node-search.webp"
                   alt="Close"
@@ -472,60 +312,1355 @@
               </button>
             </div>
           </td>
-          <td>Finding nodes and models</td>
           <td>
-            <b>Node search</b>
-            <p>Opens with a double-click on an empty part of the canvas.</p>
-            <ol>
-              <li>
-                <span>F.1.1</span> User is able to find a node by typing part of
-                its name.
-              </li>
-              <li>
-                <span>F.1.2</span> User is able to narrow the results by
-                category, by source, or by input and output type.
-              </li>
-              <li>
-                <span>F.1.3</span> User is able to add the chosen node by
-                pressing Enter and then clicking where it should go.
-              </li>
-            </ol>
+            <b>Search by name</b>
+            <p>
+              User is able to double-click an empty part of the canvas and find
+              a node by typing part of its name.
+            </p>
           </td>
+          <td>Nodes</td>
         </tr>
-        <tr id="F.2">
-          <td><a href="#F.2">F.2</a></td>
-          <td></td>
-          <td>Finding nodes and models</td>
-          <td>TODO: <b>Node library</b></td>
-        </tr>
-        <tr id="F.3">
-          <td><a href="#F.3">F.3</a></td>
-          <td></td>
-          <td>Finding nodes and models</td>
-          <td>TODO: <b>Model library</b></td>
-        </tr>
-        <tr id="F.4">
-          <td><a href="#F.4">F.4</a></td>
-          <td></td>
-          <td>Finding nodes and models</td>
+        <tr id="N.1.1.2">
+          <td><a href="#N.1.1.2">N.1.1.2</a></td>
           <td>
-            TODO: <b>Nodes Manager</b>: installs custom nodes; off unless the
-            server allows it
-          </td>
-        </tr>
-        <tr id="W.1">
-          <td><a href="#W.1">W.1</a></td>
-          <td>
-            <button popovertarget="templates">
+            <button popovertarget="N.1.1.2-large">
               <img
-                src="screenshots/templates.webp"
-                alt="Grid of ready-made workflow templates"
-                width="280"
-                height="164"
+                src="screenshots/node-search-categories.webp"
+                alt="Narrow the search by category"
+                width="102"
+                height="200"
+                loading="lazy"
               />
             </button>
-            <div id="templates" popover>
-              <button popovertarget="templates" popovertargetaction="hide">
+            <div id="N.1.1.2-large" popover>
+              <button popovertarget="N.1.1.2-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/node-search-categories.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Narrow the search by category</b>
+            <p>User is able to limit the results to one category of nodes.</p>
+          </td>
+          <td>Nodes</td>
+        </tr>
+        <tr id="N.1.1.3">
+          <td><a href="#N.1.1.3">N.1.1.3</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Narrow the search by source</b>
+            <p>
+              User is able to limit the results to bookmarked, built-in or
+              partner nodes.
+            </p>
+          </td>
+          <td>Nodes</td>
+        </tr>
+        <tr id="N.1.1.4">
+          <td><a href="#N.1.1.4">N.1.1.4</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Narrow the search by type</b>
+            <p>
+              User is able to limit the results to nodes with a certain input or
+              output type.
+            </p>
+          </td>
+          <td>Nodes</td>
+        </tr>
+        <tr id="N.1.1.5">
+          <td><a href="#N.1.1.5">N.1.1.5</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Place the chosen node</b>
+            <p>
+              User is able to press Enter and then click where the node should
+              go.
+            </p>
+          </td>
+          <td>Nodes</td>
+        </tr>
+        <tr id="N.1.2.1">
+          <td><a href="#N.1.2.1">N.1.2.1</a></td>
+          <td>
+            <button popovertarget="N.1.2.1-large">
+              <img
+                src="screenshots/node-library.webp"
+                alt="Node library"
+                width="208"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="N.1.2.1-large" popover>
+              <button popovertarget="N.1.2.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/node-library.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>TODO: <b>Node library</b></td>
+          <td>Nodes</td>
+        </tr>
+        <tr id="N.2.1.1">
+          <td><a href="#N.2.1.1">N.2.1.1</a></td>
+          <td>TODO</td>
+          <td>TODO: <b>Select nodes</b></td>
+          <td>Nodes</td>
+        </tr>
+        <tr id="N.2.2.1">
+          <td><a href="#N.2.2.1">N.2.2.1</a></td>
+          <td>
+            <button popovertarget="N.2.2.1-large">
+              <img
+                src="screenshots/align-nodes.webp"
+                alt="Arrange nodes"
+                width="280"
+                height="87"
+                loading="lazy"
+              />
+            </button>
+            <div id="N.2.2.1-large" popover>
+              <button popovertarget="N.2.2.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/align-nodes.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            TODO: <b>Arrange nodes</b>
+            <p>move, resize, align, pin, collapse</p>
+          </td>
+          <td>Nodes</td>
+        </tr>
+        <tr id="N.3.1.1">
+          <td><a href="#N.3.1.1">N.3.1.1</a></td>
+          <td>
+            <button popovertarget="N.3.1.1-large">
+              <img
+                src="screenshots/nodes-2.webp"
+                alt="Change settings on the node"
+                width="280"
+                height="164"
+                loading="lazy"
+              />
+            </button>
+            <div id="N.3.1.1-large" popover>
+              <button popovertarget="N.3.1.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/nodes-2.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Change settings on the node</b>
+            <p>
+              User is able to change a node's settings directly on the node.
+            </p>
+          </td>
+          <td>Nodes</td>
+        </tr>
+        <tr id="N.3.2.1">
+          <td><a href="#N.3.2.1">N.3.2.1</a></td>
+          <td>
+            <button popovertarget="N.3.2.1-large">
+              <img
+                src="screenshots/mute.webp"
+                alt="Mute a node"
+                width="280"
+                height="124"
+                loading="lazy"
+              />
+            </button>
+            <div id="N.3.2.1-large" popover>
+              <button popovertarget="N.3.2.1-large" popovertargetaction="hide">
+                <img src="screenshots/mute.webp" alt="Close" loading="lazy" />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Mute a node</b>
+            <p>User is able to mute a node so that it does not run.</p>
+          </td>
+          <td>Nodes</td>
+        </tr>
+        <tr id="N.3.2.2">
+          <td><a href="#N.3.2.2">N.3.2.2</a></td>
+          <td>
+            <button popovertarget="N.3.2.2-large">
+              <img
+                src="screenshots/bypass.webp"
+                alt="Bypass a node"
+                width="280"
+                height="124"
+                loading="lazy"
+              />
+            </button>
+            <div id="N.3.2.2-large" popover>
+              <button popovertarget="N.3.2.2-large" popovertargetaction="hide">
+                <img src="screenshots/bypass.webp" alt="Close" loading="lazy" />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Bypass a node</b>
+            <p>
+              User is able to bypass a node so that data passes straight through
+              it.
+            </p>
+          </td>
+          <td>Nodes</td>
+        </tr>
+        <tr id="N.3.3.1">
+          <td><a href="#N.3.3.1">N.3.3.1</a></td>
+          <td>
+            <button popovertarget="N.3.3.1-large">
+              <img
+                src="screenshots/selection-toolbox.webp"
+                alt="Selection toolbox"
+                width="280"
+                height="161"
+                loading="lazy"
+              />
+            </button>
+            <div id="N.3.3.1-large" popover>
+              <button popovertarget="N.3.3.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/selection-toolbox.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            TODO: <b>Selection toolbox</b>
+            <p>the toolbar above selected nodes</p>
+          </td>
+          <td>Nodes</td>
+        </tr>
+        <tr id="N.3.4.1">
+          <td><a href="#N.3.4.1">N.3.4.1</a></td>
+          <td>
+            <button popovertarget="N.3.4.1-large">
+              <img
+                src="screenshots/node-menu.webp"
+                alt="Node menu"
+                width="201"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="N.3.4.1-large" popover>
+              <button popovertarget="N.3.4.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/node-menu.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            TODO: <b>Node menu</b>
+            <p>right-click on a node</p>
+          </td>
+          <td>Nodes</td>
+        </tr>
+        <tr id="N.3.5.1">
+          <td><a href="#N.3.5.1">N.3.5.1</a></td>
+          <td>
+            <button popovertarget="N.3.5.1-large">
+              <img
+                src="screenshots/properties-panel.webp"
+                alt="Properties panel"
+                width="234"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="N.3.5.1-large" popover>
+              <button popovertarget="N.3.5.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/properties-panel.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            TODO: <b>Properties panel</b>
+            <p>settings for the selected node</p>
+          </td>
+          <td>Nodes</td>
+        </tr>
+        <tr id="N.4.1.1">
+          <td><a href="#N.4.1.1">N.4.1.1</a></td>
+          <td>TODO</td>
+          <td>TODO: <b>Node help</b></td>
+          <td>Nodes</td>
+        </tr>
+        <tr id="L.1.1.1">
+          <td><a href="#L.1.1.1">L.1.1.1</a></td>
+          <td>
+            <button popovertarget="L.1.1.1-large">
+              <img
+                src="screenshots/node-canvas.webp"
+                alt="Link two nodes"
+                width="280"
+                height="158"
+                loading="lazy"
+              />
+            </button>
+            <div id="L.1.1.1-large" popover>
+              <button popovertarget="L.1.1.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/node-canvas.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Link two nodes</b>
+            <p>
+              User is able to link the output of one node to the input of
+              another.
+            </p>
+          </td>
+          <td>Links</td>
+        </tr>
+        <tr id="L.2.1.1">
+          <td><a href="#L.2.1.1">L.2.1.1</a></td>
+          <td>TODO</td>
+          <td>TODO: <b>Link styles and hiding</b></td>
+          <td>Links</td>
+        </tr>
+        <tr id="L.2.2.1">
+          <td><a href="#L.2.2.1">L.2.2.1</a></td>
+          <td>
+            <button popovertarget="L.2.2.1-large">
+              <img
+                src="screenshots/named-links.webp"
+                alt="Named links"
+                width="280"
+                height="87"
+                loading="lazy"
+              />
+            </button>
+            <div id="L.2.2.1-large" popover>
+              <button popovertarget="L.2.2.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/named-links.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>TODO: <b>Named links</b></td>
+          <td>Links</td>
+        </tr>
+        <tr id="L.2.3.1">
+          <td><a href="#L.2.3.1">L.2.3.1</a></td>
+          <td>
+            <button popovertarget="L.2.3.1-large">
+              <img
+                src="screenshots/reroutes.webp"
+                alt="Reroutes"
+                width="280"
+                height="197"
+                loading="lazy"
+              />
+            </button>
+            <div id="L.2.3.1-large" popover>
+              <button popovertarget="L.2.3.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/reroutes.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>TODO: <b>Reroutes</b></td>
+          <td>Links</td>
+        </tr>
+        <tr id="G.1.1.1">
+          <td><a href="#G.1.1.1">G.1.1.1</a></td>
+          <td>
+            <button popovertarget="G.1.1.1-large">
+              <img
+                src="screenshots/groups.webp"
+                alt="Groups"
+                width="280"
+                height="115"
+                loading="lazy"
+              />
+            </button>
+            <div id="G.1.1.1-large" popover>
+              <button popovertarget="G.1.1.1-large" popovertargetaction="hide">
+                <img src="screenshots/groups.webp" alt="Close" loading="lazy" />
+              </button>
+            </div>
+          </td>
+          <td>TODO: <b>Groups</b></td>
+          <td>Groups and Notes</td>
+        </tr>
+        <tr id="G.2.1.1">
+          <td><a href="#G.2.1.1">G.2.1.1</a></td>
+          <td>TODO</td>
+          <td>TODO: <b>Plain note</b></td>
+          <td>Groups and Notes</td>
+        </tr>
+        <tr id="G.2.2.1">
+          <td><a href="#G.2.2.1">G.2.2.1</a></td>
+          <td>
+            <button popovertarget="G.2.2.1-large">
+              <img
+                src="screenshots/markdown-note.webp"
+                alt="Markdown note"
+                width="280"
+                height="125"
+                loading="lazy"
+              />
+            </button>
+            <div id="G.2.2.1-large" popover>
+              <button popovertarget="G.2.2.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/markdown-note.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>TODO: <b>Markdown note</b></td>
+          <td>Groups and Notes</td>
+        </tr>
+        <tr id="SG.1.1.1">
+          <td><a href="#SG.1.1.1">SG.1.1.1</a></td>
+          <td>
+            <button popovertarget="SG.1.1.1-large">
+              <img
+                src="screenshots/subgraph.webp"
+                alt="Subgraphs"
+                width="280"
+                height="158"
+                loading="lazy"
+              />
+            </button>
+            <div id="SG.1.1.1-large" popover>
+              <button popovertarget="SG.1.1.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/subgraph.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            TODO: <b>Subgraphs</b>
+            <p>several nodes packed into one</p>
+          </td>
+          <td>Subgraphs</td>
+        </tr>
+        <tr id="W.1.1.1">
+          <td><a href="#W.1.1.1">W.1.1.1</a></td>
+          <td>
+            <button popovertarget="W.1.1.1-large">
+              <img
+                src="screenshots/text-box.webp"
+                alt="Text box"
+                width="280"
+                height="171"
+                loading="lazy"
+              />
+            </button>
+            <div id="W.1.1.1-large" popover>
+              <button popovertarget="W.1.1.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/text-box.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            TODO: <b>Text box</b>
+            <p>one line or several</p>
+          </td>
+          <td>Widgets</td>
+        </tr>
+        <tr id="W.1.2.1">
+          <td><a href="#W.1.2.1">W.1.2.1</a></td>
+          <td>
+            <button popovertarget="W.1.2.1-large">
+              <img
+                src="screenshots/prompt-helpers.webp"
+                alt="Prompt helpers"
+                width="280"
+                height="163"
+                loading="lazy"
+              />
+            </button>
+            <div id="W.1.2.1-large" popover>
+              <button popovertarget="W.1.2.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/prompt-helpers.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            TODO: <b>Prompt helpers</b>
+            <p>random choices and word weights</p>
+          </td>
+          <td>Widgets</td>
+        </tr>
+        <tr id="W.1.3.1">
+          <td><a href="#W.1.3.1">W.1.3.1</a></td>
+          <td>TODO</td>
+          <td>TODO: <b>Markdown and text preview</b></td>
+          <td>Widgets</td>
+        </tr>
+        <tr id="W.1.4.1">
+          <td><a href="#W.1.4.1">W.1.4.1</a></td>
+          <td>TODO</td>
+          <td>TODO: <b>Chat</b></td>
+          <td>Widgets</td>
+        </tr>
+        <tr id="W.2.1.1">
+          <td><a href="#W.2.1.1">W.2.1.1</a></td>
+          <td>
+            <button popovertarget="W.2.1.1-large">
+              <img
+                src="screenshots/number-box.webp"
+                alt="Number box and slider"
+                width="262"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="W.2.1.1-large" popover>
+              <button popovertarget="W.2.1.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/number-box.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>TODO: <b>Number box and slider</b></td>
+          <td>Widgets</td>
+        </tr>
+        <tr id="W.2.2.1">
+          <td><a href="#W.2.2.1">W.2.2.1</a></td>
+          <td>
+            <button popovertarget="W.2.2.1-large">
+              <img
+                src="screenshots/seed-control.webp"
+                alt="Seed control"
+                width="203"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="W.2.2.1-large" popover>
+              <button popovertarget="W.2.2.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/seed-control.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            TODO: <b>Seed control</b>
+            <p>fixed, counting up or down, or random after each run</p>
+          </td>
+          <td>Widgets</td>
+        </tr>
+        <tr id="W.2.3.1">
+          <td><a href="#W.2.3.1">W.2.3.1</a></td>
+          <td>
+            <button popovertarget="W.2.3.1-large">
+              <img
+                src="screenshots/switch.webp"
+                alt="On/off switch"
+                width="228"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="W.2.3.1-large" popover>
+              <button popovertarget="W.2.3.1-large" popovertargetaction="hide">
+                <img src="screenshots/switch.webp" alt="Close" loading="lazy" />
+              </button>
+            </div>
+          </td>
+          <td>TODO: <b>On/off switch</b></td>
+          <td>Widgets</td>
+        </tr>
+        <tr id="W.2.4.1">
+          <td><a href="#W.2.4.1">W.2.4.1</a></td>
+          <td>
+            <button popovertarget="W.2.4.1-large">
+              <img
+                src="screenshots/drop-down.webp"
+                alt="Drop-down list"
+                width="183"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="W.2.4.1-large" popover>
+              <button popovertarget="W.2.4.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/drop-down.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>TODO: <b>Drop-down list</b></td>
+          <td>Widgets</td>
+        </tr>
+        <tr id="W.2.5.1">
+          <td><a href="#W.2.5.1">W.2.5.1</a></td>
+          <td>TODO</td>
+          <td>TODO: <b>Button</b></td>
+          <td>Widgets</td>
+        </tr>
+        <tr id="W.2.6.1">
+          <td><a href="#W.2.6.1">W.2.6.1</a></td>
+          <td>TODO</td>
+          <td>TODO: <b>Range slider</b></td>
+          <td>Widgets</td>
+        </tr>
+        <tr id="W.2.7.1">
+          <td><a href="#W.2.7.1">W.2.7.1</a></td>
+          <td>
+            <button popovertarget="W.2.7.1-large">
+              <img
+                src="screenshots/curve-editor.webp"
+                alt="Curve editor"
+                width="168"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="W.2.7.1-large" popover>
+              <button popovertarget="W.2.7.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/curve-editor.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>TODO: <b>Curve editor</b></td>
+          <td>Widgets</td>
+        </tr>
+        <tr id="W.2.8.1">
+          <td><a href="#W.2.8.1">W.2.8.1</a></td>
+          <td>
+            <button popovertarget="W.2.8.1-large">
+              <img
+                src="screenshots/color-picker.webp"
+                alt="Color picker"
+                width="191"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="W.2.8.1-large" popover>
+              <button popovertarget="W.2.8.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/color-picker.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>TODO: <b>Color picker</b></td>
+          <td>Widgets</td>
+        </tr>
+        <tr id="W.2.8.2">
+          <td><a href="#W.2.8.2">W.2.8.2</a></td>
+          <td>TODO</td>
+          <td>TODO: <b>Color list</b></td>
+          <td>Widgets</td>
+        </tr>
+        <tr id="W.2.9.1">
+          <td><a href="#W.2.9.1">W.2.9.1</a></td>
+          <td>
+            <button popovertarget="W.2.9.1-large">
+              <img
+                src="screenshots/resolution.webp"
+                alt="Resolution preview"
+                width="280"
+                height="189"
+                loading="lazy"
+              />
+            </button>
+            <div id="W.2.9.1-large" popover>
+              <button popovertarget="W.2.9.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/resolution.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>TODO: <b>Resolution preview</b></td>
+          <td>Widgets</td>
+        </tr>
+        <tr id="W.3.1.1">
+          <td><a href="#W.3.1.1">W.3.1.1</a></td>
+          <td>
+            <button popovertarget="W.3.1.1-large">
+              <img
+                src="screenshots/file-picker.webp"
+                alt="File picker"
+                width="151"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="W.3.1.1-large" popover>
+              <button popovertarget="W.3.1.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/file-picker.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>TODO: <b>File picker</b></td>
+          <td>Widgets</td>
+        </tr>
+        <tr id="W.3.2.1">
+          <td><a href="#W.3.2.1">W.3.2.1</a></td>
+          <td>
+            <button popovertarget="W.3.2.1-large">
+              <img
+                src="screenshots/image-preview.webp"
+                alt="Image upload and preview"
+                width="145"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="W.3.2.1-large" popover>
+              <button popovertarget="W.3.2.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/image-preview.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>TODO: <b>Image upload and preview</b></td>
+          <td>Widgets</td>
+        </tr>
+        <tr id="W.3.3.1">
+          <td><a href="#W.3.3.1">W.3.3.1</a></td>
+          <td>
+            <button popovertarget="W.3.3.1-large">
+              <img
+                src="screenshots/webcam.webp"
+                alt="Webcam capture"
+                width="147"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="W.3.3.1-large" popover>
+              <button popovertarget="W.3.3.1-large" popovertargetaction="hide">
+                <img src="screenshots/webcam.webp" alt="Close" loading="lazy" />
+              </button>
+            </div>
+          </td>
+          <td>TODO: <b>Webcam capture</b></td>
+          <td>Widgets</td>
+        </tr>
+        <tr id="W.4.1.1">
+          <td><a href="#W.4.1.1">W.4.1.1</a></td>
+          <td>TODO</td>
+          <td>TODO: <b>Image gallery</b></td>
+          <td>Widgets</td>
+        </tr>
+        <tr id="W.4.2.1">
+          <td><a href="#W.4.2.1">W.4.2.1</a></td>
+          <td>
+            <button popovertarget="W.4.2.1-large">
+              <img
+                src="screenshots/image-compare.webp"
+                alt="Image compare"
+                width="229"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="W.4.2.1-large" popover>
+              <button popovertarget="W.4.2.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/image-compare.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>TODO: <b>Image compare</b></td>
+          <td>Widgets</td>
+        </tr>
+        <tr id="W.4.3.1">
+          <td><a href="#W.4.3.1">W.4.3.1</a></td>
+          <td>
+            <button popovertarget="W.4.3.1-large">
+              <img
+                src="screenshots/image-crop.webp"
+                alt="Image crop"
+                width="240"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="W.4.3.1-large" popover>
+              <button popovertarget="W.4.3.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/image-crop.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>TODO: <b>Image crop</b></td>
+          <td>Widgets</td>
+        </tr>
+        <tr id="W.4.4.1">
+          <td><a href="#W.4.4.1">W.4.4.1</a></td>
+          <td>
+            <button popovertarget="W.4.4.1-large">
+              <img
+                src="screenshots/bounding-boxes.webp"
+                alt="Bounding boxes"
+                width="280"
+                height="198"
+                loading="lazy"
+              />
+            </button>
+            <div id="W.4.4.1-large" popover>
+              <button popovertarget="W.4.4.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/bounding-boxes.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>TODO: <b>Bounding boxes</b></td>
+          <td>Widgets</td>
+        </tr>
+        <tr id="W.4.5.1">
+          <td><a href="#W.4.5.1">W.4.5.1</a></td>
+          <td>
+            <button popovertarget="W.4.5.1-large">
+              <img
+                src="screenshots/painter.webp"
+                alt="Painter"
+                width="242"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="W.4.5.1-large" popover>
+              <button popovertarget="W.4.5.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/painter.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>TODO: <b>Painter</b></td>
+          <td>Widgets</td>
+        </tr>
+        <tr id="W.5.1.1">
+          <td><a href="#W.5.1.1">W.5.1.1</a></td>
+          <td>
+            <button popovertarget="W.5.1.1-large">
+              <img
+                src="screenshots/audio-recorder.webp"
+                alt="Audio recorder"
+                width="280"
+                height="179"
+                loading="lazy"
+              />
+            </button>
+            <div id="W.5.1.1-large" popover>
+              <button popovertarget="W.5.1.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/audio-recorder.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>TODO: <b>Audio recorder</b></td>
+          <td>Widgets</td>
+        </tr>
+        <tr id="W.5.1.2">
+          <td><a href="#W.5.1.2">W.5.1.2</a></td>
+          <td>
+            <button popovertarget="W.5.1.2-large">
+              <img
+                src="screenshots/audio-player.webp"
+                alt="Audio player"
+                width="280"
+                height="155"
+                loading="lazy"
+              />
+            </button>
+            <div id="W.5.1.2-large" popover>
+              <button popovertarget="W.5.1.2-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/audio-player.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>TODO: <b>Audio player</b></td>
+          <td>Widgets</td>
+        </tr>
+        <tr id="W.5.2.1">
+          <td><a href="#W.5.2.1">W.5.2.1</a></td>
+          <td>
+            <button popovertarget="W.5.2.1-large">
+              <img
+                src="screenshots/video-trim.webp"
+                alt="Video trimming"
+                width="201"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="W.5.2.1-large" popover>
+              <button popovertarget="W.5.2.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/video-trim.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>TODO: <b>Video trimming</b></td>
+          <td>Widgets</td>
+        </tr>
+        <tr id="W.5.2.2">
+          <td><a href="#W.5.2.2">W.5.2.2</a></td>
+          <td>TODO</td>
+          <td>TODO: <b>Video joining</b></td>
+          <td>Widgets</td>
+        </tr>
+        <tr id="W.5.3.1">
+          <td><a href="#W.5.3.1">W.5.3.1</a></td>
+          <td>
+            <button popovertarget="W.5.3.1-large">
+              <img
+                src="screenshots/viewer-3d.webp"
+                alt="3D view"
+                width="250"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="W.5.3.1-large" popover>
+              <button popovertarget="W.5.3.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/viewer-3d.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>TODO: <b>3D view</b></td>
+          <td>Widgets</td>
+        </tr>
+        <tr id="W.5.4.1">
+          <td><a href="#W.5.4.1">W.5.4.1</a></td>
+          <td>
+            <button popovertarget="W.5.4.1-large">
+              <img
+                src="screenshots/camera-angle.webp"
+                alt="Camera and light controls"
+                width="148"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="W.5.4.1-large" popover>
+              <button popovertarget="W.5.4.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/camera-angle.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>TODO: <b>Camera and light controls</b></td>
+          <td>Widgets</td>
+        </tr>
+        <tr id="W.6.1.1">
+          <td><a href="#W.6.1.1">W.6.1.1</a></td>
+          <td>
+            <button popovertarget="W.6.1.1-large">
+              <img
+                src="screenshots/repeating-rows.webp"
+                alt="Repeating input rows"
+                width="170"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="W.6.1.1-large" popover>
+              <button popovertarget="W.6.1.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/repeating-rows.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>TODO: <b>Repeating input rows</b></td>
+          <td>Widgets</td>
+        </tr>
+        <tr id="W.6.2.1">
+          <td><a href="#W.6.2.1">W.6.2.1</a></td>
+          <td>
+            <button popovertarget="W.6.2.1-large">
+              <img
+                src="screenshots/widget-inputs.webp"
+                alt="Widgets as inputs"
+                width="280"
+                height="132"
+                loading="lazy"
+              />
+            </button>
+            <div id="W.6.2.1-large" popover>
+              <button popovertarget="W.6.2.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/widget-inputs.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            TODO: <b>Widgets as inputs</b>
+            <p>feeding a widget from a link</p>
+          </td>
+          <td>Widgets</td>
+        </tr>
+        <tr id="W.6.3.1">
+          <td><a href="#W.6.3.1">W.6.3.1</a></td>
+          <td>TODO</td>
+          <td>TODO: <b>Chart</b></td>
+          <td>Widgets</td>
+        </tr>
+        <tr id="CN.1.1.1">
+          <td><a href="#CN.1.1.1">CN.1.1.1</a></td>
+          <td>TODO</td>
+          <td>
+            TODO: <b>Nodes Manager</b>
+            <p>installs custom nodes, off unless the server allows it</p>
+          </td>
+          <td>Custom Nodes</td>
+        </tr>
+        <tr id="CN.2.1.1">
+          <td><a href="#CN.2.1.1">CN.2.1.1</a></td>
+          <td>TODO</td>
+          <td>TODO: <b>Missing nodes</b></td>
+          <td>Custom Nodes</td>
+        </tr>
+        <tr id="CN.3.1.1">
+          <td><a href="#CN.3.1.1">CN.3.1.1</a></td>
+          <td>
+            <button popovertarget="CN.3.1.1-large">
+              <img
+                src="screenshots/extensions.webp"
+                alt="Turn extensions on or off"
+                width="280"
+                height="184"
+                loading="lazy"
+              />
+            </button>
+            <div id="CN.3.1.1-large" popover>
+              <button popovertarget="CN.3.1.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/extensions.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Turn extensions on or off</b>
+            <p>User is able to turn single extensions on or off.</p>
+          </td>
+          <td>Custom Nodes</td>
+        </tr>
+        <tr id="CN.4.1.1">
+          <td><a href="#CN.4.1.1">CN.4.1.1</a></td>
+          <td>TODO</td>
+          <td>
+            TODO: <b>Extension API</b>
+            <p>commands, menus, sidebar tabs, settings and widgets</p>
+          </td>
+          <td>Custom Nodes</td>
+        </tr>
+        <tr id="PN.1.1.1">
+          <td><a href="#PN.1.1.1">PN.1.1.1</a></td>
+          <td>TODO</td>
+          <td>
+            TODO: <b>Partner nodes</b>
+            <p>nodes that run on other companies' paid models</p>
+          </td>
+          <td>Partner Nodes</td>
+        </tr>
+        <tr id="PN.2.1.1">
+          <td><a href="#PN.2.1.1">PN.2.1.1</a></td>
+          <td>TODO</td>
+          <td>TODO: <b>Credits</b></td>
+          <td>Partner Nodes</td>
+        </tr>
+        <tr id="M.1.1.1">
+          <td><a href="#M.1.1.1">M.1.1.1</a></td>
+          <td>
+            <button popovertarget="M.1.1.1-large">
+              <img
+                src="screenshots/model-library.webp"
+                alt="Model library"
+                width="259"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="M.1.1.1-large" popover>
+              <button popovertarget="M.1.1.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/model-library.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>TODO: <b>Model library</b></td>
+          <td>Models</td>
+        </tr>
+        <tr id="M.2.1.1">
+          <td><a href="#M.2.1.1">M.2.1.1</a></td>
+          <td>
+            <button popovertarget="M.2.1.1-large">
+              <img
+                src="screenshots/missing-models.webp"
+                alt="Missing models"
+                width="280"
+                height="118"
+                loading="lazy"
+              />
+            </button>
+            <div id="M.2.1.1-large" popover>
+              <button popovertarget="M.2.1.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/missing-models.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>TODO: <b>Missing models</b></td>
+          <td>Models</td>
+        </tr>
+        <tr id="WF.1.1.1">
+          <td><a href="#WF.1.1.1">WF.1.1.1</a></td>
+          <td>
+            <button popovertarget="WF.1.1.1-large">
+              <img
+                src="screenshots/start-screen.webp"
+                alt="Start screen"
+                width="233"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="WF.1.1.1-large" popover>
+              <button popovertarget="WF.1.1.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/start-screen.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>TODO: <b>Start screen</b></td>
+          <td>Workflows</td>
+        </tr>
+        <tr id="WF.2.1.1">
+          <td><a href="#WF.2.1.1">WF.2.1.1</a></td>
+          <td>
+            <button popovertarget="WF.2.1.1-large">
+              <img
+                src="screenshots/workflow-tabs.webp"
+                alt="Workflow tabs"
+                width="236"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="WF.2.1.1-large" popover>
+              <button popovertarget="WF.2.1.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/workflow-tabs.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>TODO: <b>Workflow tabs</b></td>
+          <td>Workflows</td>
+        </tr>
+        <tr id="WF.3.1.1">
+          <td><a href="#WF.3.1.1">WF.3.1.1</a></td>
+          <td>
+            <button popovertarget="WF.3.1.1-large">
+              <img
+                src="screenshots/workflows-sidebar.webp"
+                alt="Workflows sidebar"
+                width="238"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="WF.3.1.1-large" popover>
+              <button popovertarget="WF.3.1.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/workflows-sidebar.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            TODO: <b>Workflows sidebar</b>
+            <p>saved and open workflows</p>
+          </td>
+          <td>Workflows</td>
+        </tr>
+        <tr id="WF.4.1.1">
+          <td><a href="#WF.4.1.1">WF.4.1.1</a></td>
+          <td>
+            <button popovertarget="WF.4.1.1-large">
+              <img
+                src="screenshots/file-menu.webp"
+                alt="Save, open and export"
+                width="205"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="WF.4.1.1-large" popover>
+              <button popovertarget="WF.4.1.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/file-menu.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            TODO: <b>Save, open and export</b>
+            <p>JSON, API format, picture</p>
+          </td>
+          <td>Workflows</td>
+        </tr>
+        <tr id="WF.5.1.1">
+          <td><a href="#WF.5.1.1">WF.5.1.1</a></td>
+          <td>TODO</td>
+          <td>TODO: <b>Automatic drafts</b></td>
+          <td>Workflows</td>
+        </tr>
+        <tr id="WF.6.1.1">
+          <td><a href="#WF.6.1.1">WF.6.1.1</a></td>
+          <td>TODO</td>
+          <td>
+            TODO: <b>Workflows inside pictures</b>
+            <p>drop a generated picture to get its workflow back</p>
+          </td>
+          <td>Workflows</td>
+        </tr>
+        <tr id="T.1.1.1">
+          <td><a href="#T.1.1.1">T.1.1.1</a></td>
+          <td>
+            <button popovertarget="T.1.1.1-large">
+              <img
+                src="screenshots/templates.webp"
+                alt="Browse templates"
+                width="280"
+                height="166"
+                loading="lazy"
+              />
+            </button>
+            <div id="T.1.1.1-large" popover>
+              <button popovertarget="T.1.1.1-large" popovertargetaction="hide">
                 <img
                   src="screenshots/templates.webp"
                   alt="Close"
@@ -534,294 +1669,833 @@
               </button>
             </div>
           </td>
-          <td>Workflows</td>
           <td>
-            <b>Templates</b>
+            <b>Browse templates</b>
             <p>
-              Ready-made workflows. A crown marks the ones that run with paid
-              credits.
+              User is able to browse ready-made workflows by task, such as
+              image, video or 3D.
             </p>
-            <ol>
-              <li>
-                <span>W.1.1</span> User is able to browse templates by task,
-                such as image, video or 3D.
-              </li>
-              <li>
-                <span>W.1.2</span> User is able to search them, or filter by
-                model, by task and by where they run.
-              </li>
-              <li>
-                <span>W.1.3</span> User is able to see which models a template
-                needs, and which of them are already installed.
-              </li>
-              <li>
-                <span>W.1.4</span> User is able to open a template as it is, or
-                download its missing models at the same time.
-              </li>
-            </ol>
           </td>
+          <td>Templates</td>
         </tr>
-        <tr id="W.2">
-          <td><a href="#W.2">W.2</a></td>
-          <td></td>
-          <td>Workflows</td>
-          <td>TODO: <b>Start screen</b></td>
-        </tr>
-        <tr id="W.3">
-          <td><a href="#W.3">W.3</a></td>
-          <td></td>
-          <td>Workflows</td>
-          <td>TODO: <b>Workflow tabs</b></td>
-        </tr>
-        <tr id="W.4">
-          <td><a href="#W.4">W.4</a></td>
-          <td></td>
-          <td>Workflows</td>
-          <td>TODO: <b>Workflows sidebar</b>: saved and open workflows</td>
-        </tr>
-        <tr id="W.5">
-          <td><a href="#W.5">W.5</a></td>
-          <td></td>
-          <td>Workflows</td>
-          <td>TODO: <b>Save, open and export</b>: JSON, API format, picture</td>
-        </tr>
-        <tr id="W.6">
-          <td><a href="#W.6">W.6</a></td>
-          <td></td>
-          <td>Workflows</td>
-          <td>TODO: <b>Automatic drafts</b></td>
-        </tr>
-        <tr id="W.7">
-          <td><a href="#W.7">W.7</a></td>
-          <td></td>
-          <td>Workflows</td>
+        <tr id="T.1.1.2">
+          <td><a href="#T.1.1.2">T.1.1.2</a></td>
+          <td>TODO</td>
           <td>
-            TODO: <b>Workflows inside pictures</b>: drop a generated picture to
-            get its workflow back
+            <b>Search templates</b>
+            <p>User is able to search templates by name.</p>
           </td>
+          <td>Templates</td>
         </tr>
-        <tr id="RU.1">
-          <td><a href="#RU.1">RU.1</a></td>
+        <tr id="T.1.1.3">
+          <td><a href="#T.1.1.3">T.1.1.3</a></td>
+          <td>TODO</td>
           <td>
-            <button popovertarget="run">
+            <b>Filter templates</b>
+            <p>
+              User is able to filter templates by model, by task and by where
+              they run.
+            </p>
+          </td>
+          <td>Templates</td>
+        </tr>
+        <tr id="T.1.1.4">
+          <td><a href="#T.1.1.4">T.1.1.4</a></td>
+          <td>
+            <button popovertarget="T.1.1.4-large">
               <img
-                src="screenshots/run.webp"
-                alt="A workflow running, with the active node outlined"
-                width="280"
-                height="188"
+                src="screenshots/template-crown.webp"
+                alt="Spot paid templates"
+                width="173"
+                height="200"
+                loading="lazy"
               />
             </button>
-            <div id="run" popover>
-              <button popovertarget="run" popovertargetaction="hide">
-                <img src="screenshots/run.webp" alt="Close" loading="lazy" />
+            <div id="T.1.1.4-large" popover>
+              <button popovertarget="T.1.1.4-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/template-crown.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
               </button>
             </div>
           </td>
-          <td>Running</td>
           <td>
-            <b>Run and progress</b>
-            <ol>
-              <li>
-                <span>RU.1.1</span> User is able to run the workflow with the
-                Run button or Ctrl+Enter.
-              </li>
-              <li>
-                <span>RU.1.2</span> User is able to set how many times it runs.
-              </li>
-              <li>
-                <span>RU.1.3</span> User is able to have it run again after
-                every change, or as soon as the last run finishes.
-              </li>
-              <li>
-                <span>RU.1.4</span> User is able to follow the overall progress
-                and see which node is working.
-              </li>
-              <li>
-                <span>RU.1.5</span> User is able to cancel the current run.
-              </li>
-            </ol>
+            <b>Spot paid templates</b>
+            <p>
+              User is able to see from a crown which templates run with paid
+              credits.
+            </p>
           </td>
+          <td>Templates</td>
         </tr>
-        <tr id="RU.2">
-          <td><a href="#RU.2">RU.2</a></td>
-          <td></td>
-          <td>Running</td>
+        <tr id="T.1.2.1">
+          <td><a href="#T.1.2.1">T.1.2.1</a></td>
           <td>
-            TODO: <b>Run part of a workflow</b>: only the selected output nodes
-          </td>
-        </tr>
-        <tr id="RU.3">
-          <td><a href="#RU.3">RU.3</a></td>
-          <td></td>
-          <td>Running</td>
-          <td>TODO: <b>Job queue and history</b></td>
-        </tr>
-        <tr id="RU.4">
-          <td><a href="#RU.4">RU.4</a></td>
-          <td></td>
-          <td>Running</td>
-          <td>TODO: <b>Live previews</b></td>
-        </tr>
-        <tr id="RU.5">
-          <td><a href="#RU.5">RU.5</a></td>
-          <td></td>
-          <td>Running</td>
-          <td>TODO: <b>Free up memory</b>: unload models</td>
-        </tr>
-        <tr id="RE.1">
-          <td><a href="#RE.1">RE.1</a></td>
-          <td>
-            <button popovertarget="assets">
+            <button popovertarget="T.1.2.1-large">
               <img
-                src="screenshots/assets.webp"
-                alt="Panel with thumbnails of generated pictures"
-                width="179"
+                src="screenshots/template-setup.webp"
+                alt="See which models a template needs"
+                width="274"
                 height="200"
+                loading="lazy"
               />
             </button>
-            <div id="assets" popover>
-              <button popovertarget="assets" popovertargetaction="hide">
+            <div id="T.1.2.1-large" popover>
+              <button popovertarget="T.1.2.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/template-setup.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>See which models a template needs</b>
+            <p>
+              User is able to see which models a template needs, and which of
+              them are already installed.
+            </p>
+          </td>
+          <td>Templates</td>
+        </tr>
+        <tr id="T.1.2.2">
+          <td><a href="#T.1.2.2">T.1.2.2</a></td>
+          <td>
+            <button popovertarget="T.1.2.2-large">
+              <img
+                src="screenshots/template-buttons.webp"
+                alt="Open a template as it is"
+                width="276"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="T.1.2.2-large" popover>
+              <button popovertarget="T.1.2.2-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/template-buttons.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Open a template as it is</b>
+            <p>User is able to open a template without downloading anything.</p>
+          </td>
+          <td>Templates</td>
+        </tr>
+        <tr id="T.1.2.3">
+          <td><a href="#T.1.2.3">T.1.2.3</a></td>
+          <td>
+            <button popovertarget="T.1.2.3-large">
+              <img
+                src="screenshots/template-buttons.webp"
+                alt="Download and open"
+                width="276"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="T.1.2.3-large" popover>
+              <button popovertarget="T.1.2.3-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/template-buttons.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Download and open</b>
+            <p>
+              User is able to download the missing models of a template and open
+              it at the same time.
+            </p>
+          </td>
+          <td>Templates</td>
+        </tr>
+        <tr id="R.1.1.1">
+          <td><a href="#R.1.1.1">R.1.1.1</a></td>
+          <td>
+            <button popovertarget="R.1.1.1-large">
+              <img
+                src="screenshots/run-bar.webp"
+                alt="Run a workflow"
+                width="280"
+                height="38"
+                loading="lazy"
+              />
+            </button>
+            <div id="R.1.1.1-large" popover>
+              <button popovertarget="R.1.1.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/run-bar.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Run a workflow</b>
+            <p>
+              User is able to run the workflow with the Run button or
+              Ctrl+Enter.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.1.1.2">
+          <td><a href="#R.1.1.2">R.1.1.2</a></td>
+          <td>
+            <button popovertarget="R.1.1.2-large">
+              <img
+                src="screenshots/run-bar.webp"
+                alt="Run several times"
+                width="280"
+                height="38"
+                loading="lazy"
+              />
+            </button>
+            <div id="R.1.1.2-large" popover>
+              <button popovertarget="R.1.1.2-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/run-bar.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Run several times</b>
+            <p>User is able to set how many times the workflow runs.</p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.1.1.3">
+          <td><a href="#R.1.1.3">R.1.1.3</a></td>
+          <td>
+            <button popovertarget="R.1.1.3-large">
+              <img
+                src="screenshots/run-modes.webp"
+                alt="Run on change"
+                width="280"
+                height="158"
+                loading="lazy"
+              />
+            </button>
+            <div id="R.1.1.3-large" popover>
+              <button popovertarget="R.1.1.3-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/run-modes.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Run on change</b>
+            <p>
+              User is able to have the workflow run again after every change.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.1.1.4">
+          <td><a href="#R.1.1.4">R.1.1.4</a></td>
+          <td>
+            <button popovertarget="R.1.1.4-large">
+              <img
+                src="screenshots/run-modes.webp"
+                alt="Run without a pause"
+                width="280"
+                height="158"
+                loading="lazy"
+              />
+            </button>
+            <div id="R.1.1.4-large" popover>
+              <button popovertarget="R.1.1.4-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/run-modes.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Run without a pause</b>
+            <p>
+              User is able to have the workflow run again as soon as the last
+              run finishes.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.1.1.5">
+          <td><a href="#R.1.1.5">R.1.1.5</a></td>
+          <td>
+            <button popovertarget="R.1.1.5-large">
+              <img
+                src="screenshots/run-cancel.webp"
+                alt="Cancel a run"
+                width="280"
+                height="41"
+                loading="lazy"
+              />
+            </button>
+            <div id="R.1.1.5-large" popover>
+              <button popovertarget="R.1.1.5-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/run-cancel.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Cancel a run</b>
+            <p>User is able to cancel the current run.</p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.1.2.1">
+          <td><a href="#R.1.2.1">R.1.2.1</a></td>
+          <td>
+            <button popovertarget="R.1.2.1-large">
+              <img
+                src="screenshots/partial-run.webp"
+                alt="Run part of a workflow"
+                width="280"
+                height="183"
+                loading="lazy"
+              />
+            </button>
+            <div id="R.1.2.1-large" popover>
+              <button popovertarget="R.1.2.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/partial-run.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            TODO: <b>Run part of a workflow</b>
+            <p>only the selected output nodes</p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.2.1.1">
+          <td><a href="#R.2.1.1">R.2.1.1</a></td>
+          <td>
+            <button popovertarget="R.2.1.1-large">
+              <img
+                src="screenshots/run-progress-bar.webp"
+                alt="Follow the overall progress"
+                width="280"
+                height="67"
+                loading="lazy"
+              />
+            </button>
+            <div id="R.2.1.1-large" popover>
+              <button popovertarget="R.2.1.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/run-progress-bar.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Follow the overall progress</b>
+            <p>User is able to see how far the whole run is.</p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.2.1.2">
+          <td><a href="#R.2.1.2">R.2.1.2</a></td>
+          <td>
+            <button popovertarget="R.2.1.2-large">
+              <img
+                src="screenshots/run-progress.webp"
+                alt="See which node is working"
+                width="225"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="R.2.1.2-large" popover>
+              <button popovertarget="R.2.1.2-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/run-progress.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>See which node is working</b>
+            <p>User is able to see which node is working, and how far it is.</p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.2.2.1">
+          <td><a href="#R.2.2.1">R.2.2.1</a></td>
+          <td>TODO</td>
+          <td>TODO: <b>Live previews</b></td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.3.1.1">
+          <td><a href="#R.3.1.1">R.3.1.1</a></td>
+          <td>
+            <button popovertarget="R.3.1.1-large">
+              <img
+                src="screenshots/job-queue.webp"
+                alt="Job queue and history"
+                width="200"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="R.3.1.1-large" popover>
+              <button popovertarget="R.3.1.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/job-queue.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>TODO: <b>Job queue and history</b></td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.4.1.1">
+          <td><a href="#R.4.1.1">R.4.1.1</a></td>
+          <td>TODO</td>
+          <td>
+            TODO: <b>Free up memory</b>
+            <p>unload models</p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="A.1.1.1">
+          <td><a href="#A.1.1.1">A.1.1.1</a></td>
+          <td>
+            <button popovertarget="A.1.1.1-large">
+              <img
+                src="screenshots/assets.webp"
+                alt="Browse generated files"
+                width="200"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="A.1.1.1-large" popover>
+              <button popovertarget="A.1.1.1-large" popovertargetaction="hide">
                 <img src="screenshots/assets.webp" alt="Close" loading="lazy" />
               </button>
             </div>
           </td>
-          <td>Results</td>
           <td>
-            <b>Media assets</b>
-            <p>Opens from Assets in the left sidebar, or with the A key.</p>
-            <ol>
-              <li>
-                <span>RE.1.1</span> User is able to browse generated and
-                imported files, and search them by name.
-              </li>
-              <li>
-                <span>RE.1.2</span> User is able to switch between a list and
-                small or large pictures.
-              </li>
-              <li>
-                <span>RE.1.3</span> User is able to view a file at full size or
-                download it.
-              </li>
-              <li>
-                <span>RE.1.4</span> User is able to add a file to the workflow
-                as a node.
-              </li>
-              <li>
-                <span>RE.1.5</span> User is able to open the workflow that made
-                a file.
-              </li>
-            </ol>
+            <b>Browse generated files</b>
+            <p>
+              User is able to browse the files that runs have made. Opens from
+              Assets in the left sidebar, or with the A key.
+            </p>
           </td>
+          <td>Assets</td>
         </tr>
-        <tr id="RE.2">
-          <td><a href="#RE.2">RE.2</a></td>
-          <td></td>
-          <td>Results</td>
-          <td>TODO: <b>Image viewer</b></td>
-        </tr>
-        <tr id="RE.3">
-          <td><a href="#RE.3">RE.3</a></td>
-          <td></td>
-          <td>Results</td>
-          <td>TODO: <b>HDR viewer</b></td>
-        </tr>
-        <tr id="ED.1">
-          <td><a href="#ED.1">ED.1</a></td>
-          <td></td>
-          <td>Editors</td>
-          <td>TODO: <b>Mask editor</b></td>
-        </tr>
-        <tr id="ED.2">
-          <td><a href="#ED.2">ED.2</a></td>
-          <td></td>
-          <td>Editors</td>
-          <td>TODO: <b>Layer editor</b>: called Compositor in the app</td>
-        </tr>
-        <tr id="ED.3">
-          <td><a href="#ED.3">ED.3</a></td>
-          <td></td>
-          <td>Editors</td>
-          <td>TODO: <b>3D viewer</b>: marked beta</td>
-        </tr>
-        <tr id="ED.4">
-          <td><a href="#ED.4">ED.4</a></td>
-          <td></td>
-          <td>Editors</td>
-          <td>TODO: <b>Text editor</b>: a larger view for prompts</td>
-        </tr>
-        <tr id="AP.1">
-          <td><a href="#AP.1">AP.1</a></td>
-          <td></td>
-          <td>App mode</td>
-          <td>TODO: <b>Using a workflow as an app</b></td>
-        </tr>
-        <tr id="AP.2">
-          <td><a href="#AP.2">AP.2</a></td>
-          <td></td>
-          <td>App mode</td>
-          <td>TODO: <b>App builder</b></td>
-        </tr>
-        <tr id="AP.3">
-          <td><a href="#AP.3">AP.3</a></td>
-          <td></td>
-          <td>App mode</td>
-          <td>TODO: <b>Apps sidebar</b></td>
-        </tr>
-        <tr id="AI.1">
-          <td><a href="#AI.1">AI.1</a></td>
-          <td></td>
-          <td>AI agents</td>
-          <td>TODO: <b>Agent panel</b>: a chat that can edit the workflow</td>
-        </tr>
-        <tr id="AI.2">
-          <td><a href="#AI.2">AI.2</a></td>
-          <td></td>
-          <td>AI agents</td>
-          <td>TODO: <b>Connecting an outside agent</b>: through Comfy MCP</td>
-        </tr>
-        <tr id="ER.1">
-          <td><a href="#ER.1">ER.1</a></td>
-          <td></td>
-          <td>Errors and help</td>
-          <td>TODO: <b>Issues panel</b></td>
-        </tr>
-        <tr id="ER.2">
-          <td><a href="#ER.2">ER.2</a></td>
-          <td></td>
-          <td>Errors and help</td>
-          <td>TODO: <b>Missing nodes and models</b></td>
-        </tr>
-        <tr id="ER.3">
-          <td><a href="#ER.3">ER.3</a></td>
-          <td></td>
-          <td>Errors and help</td>
-          <td>TODO: <b>Node help</b></td>
-        </tr>
-        <tr id="ER.4">
-          <td><a href="#ER.4">ER.4</a></td>
-          <td></td>
-          <td>Errors and help</td>
-          <td>TODO: <b>Help center</b></td>
-        </tr>
-        <tr id="ER.5">
-          <td><a href="#ER.5">ER.5</a></td>
-          <td></td>
-          <td>Errors and help</td>
-          <td>TODO: <b>Logs and terminal</b></td>
-        </tr>
-        <tr id="S.1">
-          <td><a href="#S.1">S.1</a></td>
+        <tr id="A.1.1.2">
+          <td><a href="#A.1.1.2">A.1.1.2</a></td>
+          <td>TODO</td>
           <td>
-            <button popovertarget="settings">
+            <b>Browse imported files</b>
+            <p>User is able to browse the files brought in from elsewhere.</p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.1.3">
+          <td><a href="#A.1.1.3">A.1.1.3</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Search files</b>
+            <p>User is able to search files by name.</p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.1.4">
+          <td><a href="#A.1.1.4">A.1.1.4</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Change the view</b>
+            <p>
+              User is able to switch between a list and small or large pictures.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.2.1">
+          <td><a href="#A.1.2.1">A.1.2.1</a></td>
+          <td>
+            <button popovertarget="A.1.2.1-large">
               <img
-                src="screenshots/settings.webp"
-                alt="Settings dialog with a list of sections"
+                src="screenshots/asset-menu.webp"
+                alt="Download a file"
                 width="280"
-                height="164"
+                height="180"
+                loading="lazy"
               />
             </button>
-            <div id="settings" popover>
-              <button popovertarget="settings" popovertargetaction="hide">
+            <div id="A.1.2.1-large" popover>
+              <button popovertarget="A.1.2.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/asset-menu.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Download a file</b>
+            <p>User is able to download a file.</p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.2.2">
+          <td><a href="#A.1.2.2">A.1.2.2</a></td>
+          <td>
+            <button popovertarget="A.1.2.2-large">
+              <img
+                src="screenshots/asset-menu.webp"
+                alt="Add a file to the workflow"
+                width="280"
+                height="180"
+                loading="lazy"
+              />
+            </button>
+            <div id="A.1.2.2-large" popover>
+              <button popovertarget="A.1.2.2-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/asset-menu.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Add a file to the workflow</b>
+            <p>User is able to add a file to the workflow as a node.</p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.2.3">
+          <td><a href="#A.1.2.3">A.1.2.3</a></td>
+          <td>
+            <button popovertarget="A.1.2.3-large">
+              <img
+                src="screenshots/asset-menu.webp"
+                alt="Open the workflow behind a file"
+                width="280"
+                height="180"
+                loading="lazy"
+              />
+            </button>
+            <div id="A.1.2.3-large" popover>
+              <button popovertarget="A.1.2.3-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/asset-menu.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Open the workflow behind a file</b>
+            <p>User is able to open the workflow that made a file.</p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.2.1.1">
+          <td><a href="#A.2.1.1">A.2.1.1</a></td>
+          <td>
+            <button popovertarget="A.2.1.1-large">
+              <img
+                src="screenshots/image-viewer.webp"
+                alt="View a file at full size"
+                width="280"
+                height="191"
+                loading="lazy"
+              />
+            </button>
+            <div id="A.2.1.1-large" popover>
+              <button popovertarget="A.2.1.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/image-viewer.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>View a file at full size</b>
+            <p>User is able to view a file at full size.</p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.2.2.1">
+          <td><a href="#A.2.2.1">A.2.2.1</a></td>
+          <td>TODO</td>
+          <td>TODO: <b>HDR viewer</b></td>
+          <td>Assets</td>
+        </tr>
+        <tr id="E.1.1.1">
+          <td><a href="#E.1.1.1">E.1.1.1</a></td>
+          <td>
+            <button popovertarget="E.1.1.1-large">
+              <img
+                src="screenshots/mask-editor.webp"
+                alt="Mask editor"
+                width="280"
+                height="183"
+                loading="lazy"
+              />
+            </button>
+            <div id="E.1.1.1-large" popover>
+              <button popovertarget="E.1.1.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/mask-editor.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>TODO: <b>Mask editor</b></td>
+          <td>Editors</td>
+        </tr>
+        <tr id="E.2.1.1">
+          <td><a href="#E.2.1.1">E.2.1.1</a></td>
+          <td>
+            <button popovertarget="E.2.1.1-large">
+              <img
+                src="screenshots/layer-editor.webp"
+                alt="Layer editor"
+                width="280"
+                height="187"
+                loading="lazy"
+              />
+            </button>
+            <div id="E.2.1.1-large" popover>
+              <button popovertarget="E.2.1.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/layer-editor.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            TODO: <b>Layer editor</b>
+            <p>called Compositor in the app</p>
+          </td>
+          <td>Editors</td>
+        </tr>
+        <tr id="E.3.1.1">
+          <td><a href="#E.3.1.1">E.3.1.1</a></td>
+          <td>TODO</td>
+          <td>
+            TODO: <b>3D viewer</b>
+            <p>marked beta</p>
+          </td>
+          <td>Editors</td>
+        </tr>
+        <tr id="E.4.1.1">
+          <td><a href="#E.4.1.1">E.4.1.1</a></td>
+          <td>TODO</td>
+          <td>
+            TODO: <b>Text editor</b>
+            <p>a larger view for prompts</p>
+          </td>
+          <td>Editors</td>
+        </tr>
+        <tr id="AM.1.1.1">
+          <td><a href="#AM.1.1.1">AM.1.1.1</a></td>
+          <td>
+            <button popovertarget="AM.1.1.1-large">
+              <img
+                src="screenshots/app-mode.webp"
+                alt="Using a workflow as an app"
+                width="254"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="AM.1.1.1-large" popover>
+              <button popovertarget="AM.1.1.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/app-mode.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>TODO: <b>Using a workflow as an app</b></td>
+          <td>App Mode</td>
+        </tr>
+        <tr id="AM.2.1.1">
+          <td><a href="#AM.2.1.1">AM.2.1.1</a></td>
+          <td>
+            <button popovertarget="AM.2.1.1-large">
+              <img
+                src="screenshots/app-builder.webp"
+                alt="App builder"
+                width="280"
+                height="196"
+                loading="lazy"
+              />
+            </button>
+            <div id="AM.2.1.1-large" popover>
+              <button popovertarget="AM.2.1.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/app-builder.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>TODO: <b>App builder</b></td>
+          <td>App Mode</td>
+        </tr>
+        <tr id="AM.3.1.1">
+          <td><a href="#AM.3.1.1">AM.3.1.1</a></td>
+          <td>TODO</td>
+          <td>TODO: <b>Apps sidebar</b></td>
+          <td>App Mode</td>
+        </tr>
+        <tr id="AI.1.1.1">
+          <td><a href="#AI.1.1.1">AI.1.1.1</a></td>
+          <td>TODO</td>
+          <td>
+            TODO: <b>Agent panel</b>
+            <p>a chat that can edit the workflow</p>
+          </td>
+          <td>AI Agents</td>
+        </tr>
+        <tr id="AI.2.1.1">
+          <td><a href="#AI.2.1.1">AI.2.1.1</a></td>
+          <td>TODO</td>
+          <td>
+            TODO: <b>Connecting an outside agent</b>
+            <p>through Comfy MCP</p>
+          </td>
+          <td>AI Agents</td>
+        </tr>
+        <tr id="I.1.1.1">
+          <td><a href="#I.1.1.1">I.1.1.1</a></td>
+          <td>
+            <button popovertarget="I.1.1.1-large">
+              <img
+                src="screenshots/issues-panel.webp"
+                alt="Issues panel"
+                width="202"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="I.1.1.1-large" popover>
+              <button popovertarget="I.1.1.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/issues-panel.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>TODO: <b>Issues panel</b></td>
+          <td>Issues</td>
+        </tr>
+        <tr id="H.1.1.1">
+          <td><a href="#H.1.1.1">H.1.1.1</a></td>
+          <td>
+            <button popovertarget="H.1.1.1-large">
+              <img
+                src="screenshots/help-center.webp"
+                alt="Help center"
+                width="226"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="H.1.1.1-large" popover>
+              <button popovertarget="H.1.1.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/help-center.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>TODO: <b>Help center</b></td>
+          <td>Help</td>
+        </tr>
+        <tr id="H.2.1.1">
+          <td><a href="#H.2.1.1">H.2.1.1</a></td>
+          <td>
+            <button popovertarget="H.2.1.1-large">
+              <img
+                src="screenshots/logs.webp"
+                alt="Logs and terminal"
+                width="280"
+                height="168"
+                loading="lazy"
+              />
+            </button>
+            <div id="H.2.1.1-large" popover>
+              <button popovertarget="H.2.1.1-large" popovertargetaction="hide">
+                <img src="screenshots/logs.webp" alt="Close" loading="lazy" />
+              </button>
+            </div>
+          </td>
+          <td>TODO: <b>Logs and terminal</b></td>
+          <td>Help</td>
+        </tr>
+        <tr id="S.1.1.1">
+          <td><a href="#S.1.1.1">S.1.1.1</a></td>
+          <td>
+            <button popovertarget="S.1.1.1-large">
+              <img
+                src="screenshots/settings.webp"
+                alt="Browse the settings"
+                width="260"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="S.1.1.1-large" popover>
+              <button popovertarget="S.1.1.1-large" popovertargetaction="hide">
                 <img
                   src="screenshots/settings.webp"
                   alt="Close"
@@ -830,120 +2504,154 @@
               </button>
             </div>
           </td>
-          <td>Settings</td>
           <td>
-            <b>Settings</b>
+            <b>Browse the settings</b>
             <p>
-              Opens with the gear at the bottom of the left sidebar, or with
-              Ctrl+comma.
+              User is able to browse the settings by section. Opens with the
+              gear at the bottom of the left sidebar, or with Ctrl+comma.
             </p>
-            <ol>
-              <li>
-                <span>S.1.1</span> User is able to search the settings or browse
-                them by section.
-              </li>
-              <li><span>S.1.2</span> User is able to choose a colour theme.</li>
-              <li>
-                <span>S.1.3</span> User is able to change keyboard shortcuts.
-              </li>
-              <li>
-                <span>S.1.4</span> User is able to turn extensions on or off.
-              </li>
-            </ol>
           </td>
-        </tr>
-        <tr id="S.2">
-          <td><a href="#S.2">S.2</a></td>
-          <td></td>
           <td>Settings</td>
-          <td>TODO: <b>Colour themes</b></td>
         </tr>
-        <tr id="S.3">
-          <td><a href="#S.3">S.3</a></td>
-          <td></td>
-          <td>Settings</td>
-          <td>TODO: <b>Keyboard shortcuts</b></td>
-        </tr>
-        <tr id="S.4">
-          <td><a href="#S.4">S.4</a></td>
-          <td></td>
-          <td>Settings</td>
-          <td>TODO: <b>Languages</b></td>
-        </tr>
-        <tr id="EX.1">
-          <td><a href="#EX.1">EX.1</a></td>
-          <td></td>
-          <td>Extending the app</td>
-          <td>TODO: <b>Turning extensions on and off</b></td>
-        </tr>
-        <tr id="EX.2">
-          <td><a href="#EX.2">EX.2</a></td>
-          <td></td>
-          <td>Extending the app</td>
+        <tr id="S.1.1.2">
+          <td><a href="#S.1.1.2">S.1.1.2</a></td>
+          <td>TODO</td>
           <td>
-            TODO: <b>Extension API</b>: commands, menus, sidebar tabs, settings
-            and widgets
+            <b>Search the settings</b>
+            <p>User is able to search all settings.</p>
           </td>
+          <td>Settings</td>
         </tr>
-        <tr id="AC.1">
-          <td><a href="#AC.1">AC.1</a></td>
-          <td></td>
-          <td>Accounts and cloud</td>
+        <tr id="S.2.1.1">
+          <td><a href="#S.2.1.1">S.2.1.1</a></td>
+          <td>
+            <button popovertarget="S.2.1.1-large">
+              <img
+                src="screenshots/themes.webp"
+                alt="Choose a color theme"
+                width="280"
+                height="166"
+                loading="lazy"
+              />
+            </button>
+            <div id="S.2.1.1-large" popover>
+              <button popovertarget="S.2.1.1-large" popovertargetaction="hide">
+                <img src="screenshots/themes.webp" alt="Close" loading="lazy" />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Choose a color theme</b>
+            <p>User is able to choose a color theme.</p>
+          </td>
+          <td>Settings</td>
+        </tr>
+        <tr id="S.3.1.1">
+          <td><a href="#S.3.1.1">S.3.1.1</a></td>
+          <td>
+            <button popovertarget="S.3.1.1-large">
+              <img
+                src="screenshots/keyboard-shortcuts.webp"
+                alt="Change a keyboard shortcut"
+                width="280"
+                height="186"
+                loading="lazy"
+              />
+            </button>
+            <div id="S.3.1.1-large" popover>
+              <button popovertarget="S.3.1.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/keyboard-shortcuts.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Change a keyboard shortcut</b>
+            <p>User is able to change keyboard shortcuts.</p>
+          </td>
+          <td>Settings</td>
+        </tr>
+        <tr id="S.4.1.1">
+          <td><a href="#S.4.1.1">S.4.1.1</a></td>
+          <td>
+            <button popovertarget="S.4.1.1-large">
+              <img
+                src="screenshots/language.webp"
+                alt="Languages"
+                width="244"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="S.4.1.1-large" popover>
+              <button popovertarget="S.4.1.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/language.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>TODO: <b>Languages</b></td>
+          <td>Settings</td>
+        </tr>
+        <tr id="AC.1.1.1">
+          <td><a href="#AC.1.1.1">AC.1.1.1</a></td>
+          <td>TODO</td>
           <td>TODO: <b>Sign-in</b></td>
+          <td>Accounts</td>
         </tr>
-        <tr id="AC.2">
-          <td><a href="#AC.2">AC.2</a></td>
-          <td></td>
-          <td>Accounts and cloud</td>
-          <td>TODO: <b>Partner nodes and credits</b></td>
-        </tr>
-        <tr id="AC.3">
-          <td><a href="#AC.3">AC.3</a></td>
-          <td></td>
-          <td>Accounts and cloud</td>
-          <td>TODO: <b>Plans and billing</b></td>
-        </tr>
-        <tr id="AC.4">
-          <td><a href="#AC.4">AC.4</a></td>
-          <td></td>
-          <td>Accounts and cloud</td>
+        <tr id="AC.2.1.1">
+          <td><a href="#AC.2.1.1">AC.2.1.1</a></td>
+          <td>TODO</td>
           <td>TODO: <b>API keys and secrets</b></td>
+          <td>Accounts</td>
         </tr>
-        <tr id="AC.5">
-          <td><a href="#AC.5">AC.5</a></td>
-          <td></td>
-          <td>Accounts and cloud</td>
+        <tr id="B.1.1.1">
+          <td><a href="#B.1.1.1">B.1.1.1</a></td>
+          <td>TODO</td>
+          <td>TODO: <b>Plans and billing</b></td>
+          <td>Billing</td>
+        </tr>
+        <tr id="TW.1.1.1">
+          <td><a href="#TW.1.1.1">TW.1.1.1</a></td>
+          <td>TODO</td>
           <td>TODO: <b>Team workspaces</b></td>
+          <td>Team Workspaces</td>
         </tr>
-        <tr id="AC.6">
-          <td><a href="#AC.6">AC.6</a></td>
-          <td></td>
-          <td>Accounts and cloud</td>
-          <td>TODO: <b>Cloud projects</b></td>
-        </tr>
-        <tr id="AC.7">
-          <td><a href="#AC.7">AC.7</a></td>
-          <td></td>
-          <td>Accounts and cloud</td>
-          <td>TODO: <b>Sharing a workflow</b></td>
-        </tr>
-        <tr id="AC.8">
-          <td><a href="#AC.8">AC.8</a></td>
-          <td></td>
-          <td>Accounts and cloud</td>
-          <td>TODO: <b>Publishing to Comfy Workflows</b></td>
-        </tr>
-        <tr id="AC.9">
-          <td><a href="#AC.9">AC.9</a></td>
-          <td></td>
-          <td>Accounts and cloud</td>
+        <tr id="CC.1.1.1">
+          <td><a href="#CC.1.1.1">CC.1.1.1</a></td>
+          <td>TODO</td>
           <td>TODO: <b>Running on Comfy Cloud</b></td>
+          <td>Comfy Cloud</td>
         </tr>
-        <tr id="AC.10">
-          <td><a href="#AC.10">AC.10</a></td>
-          <td></td>
-          <td>Accounts and cloud</td>
+        <tr id="CC.2.1.1">
+          <td><a href="#CC.2.1.1">CC.2.1.1</a></td>
+          <td>TODO</td>
+          <td>TODO: <b>Cloud projects</b></td>
+          <td>Comfy Cloud</td>
+        </tr>
+        <tr id="CC.3.1.1">
+          <td><a href="#CC.3.1.1">CC.3.1.1</a></td>
+          <td>TODO</td>
+          <td>TODO: <b>Sharing a workflow</b></td>
+          <td>Comfy Cloud</td>
+        </tr>
+        <tr id="CC.4.1.1">
+          <td><a href="#CC.4.1.1">CC.4.1.1</a></td>
+          <td>TODO</td>
+          <td>TODO: <b>Publishing to Comfy Workflows</b></td>
+          <td>Comfy Cloud</td>
+        </tr>
+        <tr id="CC.5.1.1">
+          <td><a href="#CC.5.1.1">CC.5.1.1</a></td>
+          <td>TODO</td>
           <td>TODO: <b>Deploying to the Comfy API</b></td>
+          <td>Comfy Cloud</td>
         </tr>
       </tbody>
     </table>
