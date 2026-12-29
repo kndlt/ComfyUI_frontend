@@ -119,8 +119,8 @@
     <h1>ComfyUI frontend features</h1>
     <p>
       What a user can do in the ComfyUI frontend, version 1.63.0, one ability
-      per row. So far 247 rows in 23 categories. 90 still need a description and
-      50 still need a screenshot.
+      per row. So far 462 rows in 23 categories. 84 still need a description and
+      251 still need a screenshot.
     </p>
     <p>
       Numbers read category, area, feature, ability. Click a screenshot to see
@@ -1825,17 +1825,17 @@
           <td>
             <button popovertarget="R.1.1.1-large">
               <img
-                src="screenshots/run-bar.webp"
+                src="screenshots/r-run-a-workflow.webp"
                 alt="Run a workflow"
                 width="280"
-                height="38"
+                height="74"
                 loading="lazy"
               />
             </button>
             <div id="R.1.1.1-large" popover>
               <button popovertarget="R.1.1.1-large" popovertargetaction="hide">
                 <img
-                  src="screenshots/run-bar.webp"
+                  src="screenshots/r-run-a-workflow.webp"
                   alt="Close"
                   loading="lazy"
                 />
@@ -1856,17 +1856,17 @@
           <td>
             <button popovertarget="R.1.1.2-large">
               <img
-                src="screenshots/run-bar.webp"
+                src="screenshots/r-run-several-times.webp"
                 alt="Run several times"
                 width="280"
-                height="38"
+                height="134"
                 loading="lazy"
               />
             </button>
             <div id="R.1.1.2-large" popover>
               <button popovertarget="R.1.1.2-large" popovertargetaction="hide">
                 <img
-                  src="screenshots/run-bar.webp"
+                  src="screenshots/r-run-several-times.webp"
                   alt="Close"
                   loading="lazy"
                 />
@@ -1875,7 +1875,10 @@
           </td>
           <td>
             <b>Run several times</b>
-            <p>User is able to set how many times the workflow runs.</p>
+            <p>
+              User is able to set how many times the workflow runs when Run is
+              pressed. The small arrows double and halve the number.
+            </p>
           </td>
           <td>Running</td>
         </tr>
@@ -1884,17 +1887,17 @@
           <td>
             <button popovertarget="R.1.1.3-large">
               <img
-                src="screenshots/run-modes.webp"
+                src="screenshots/r-run-on-change.webp"
                 alt="Run on change"
                 width="280"
-                height="158"
+                height="87"
                 loading="lazy"
               />
             </button>
             <div id="R.1.1.3-large" popover>
               <button popovertarget="R.1.1.3-large" popovertargetaction="hide">
                 <img
-                  src="screenshots/run-modes.webp"
+                  src="screenshots/r-run-on-change.webp"
                   alt="Close"
                   loading="lazy"
                 />
@@ -1905,6 +1908,7 @@
             <b>Run on change</b>
             <p>
               User is able to have the workflow run again after every change.
+              Stops by itself after an error.
             </p>
           </td>
           <td>Running</td>
@@ -1914,17 +1918,17 @@
           <td>
             <button popovertarget="R.1.1.4-large">
               <img
-                src="screenshots/run-modes.webp"
+                src="screenshots/r-run-without-a-pause.webp"
                 alt="Run without a pause"
                 width="280"
-                height="158"
+                height="79"
                 loading="lazy"
               />
             </button>
             <div id="R.1.1.4-large" popover>
               <button popovertarget="R.1.1.4-large" popovertargetaction="hide">
                 <img
-                  src="screenshots/run-modes.webp"
+                  src="screenshots/r-run-without-a-pause.webp"
                   alt="Close"
                   loading="lazy"
                 />
@@ -1935,7 +1939,7 @@
             <b>Run without a pause</b>
             <p>
               User is able to have the workflow run again as soon as the last
-              run finishes.
+              run finishes. Not offered on Comfy Cloud.
             </p>
           </td>
           <td>Running</td>
@@ -1964,7 +1968,78 @@
           </td>
           <td>
             <b>Cancel a run</b>
-            <p>User is able to cancel the current run.</p>
+            <p>
+              User is able to cancel the current run with the X button in the
+              run bar or Ctrl+Alt+Enter.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.1.1.6">
+          <td><a href="#R.1.1.6">R.1.1.6</a></td>
+          <td>
+            <button popovertarget="R.1.1.6-large">
+              <img
+                src="screenshots/r-run-ahead-of-the-queue.webp"
+                alt="Run ahead of the queue"
+                width="280"
+                height="116"
+                loading="lazy"
+              />
+            </button>
+            <div id="R.1.1.6-large" popover>
+              <button popovertarget="R.1.1.6-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/r-run-ahead-of-the-queue.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Run ahead of the queue</b>
+            <p>
+              User is able to put a run at the front of the queue by holding
+              Shift while clicking Run, or with Ctrl+Shift+Enter.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.1.1.7">
+          <td><a href="#R.1.1.7">R.1.1.7</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Line up more runs</b>
+            <p>
+              User is able to press Run again while a run is working, which adds
+              the new run to the queue.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.1.1.8">
+          <td><a href="#R.1.1.8">R.1.1.8</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Stop running without a pause</b>
+            <p>
+              User is able to end repeated runs with the red Stop Run (Instant)
+              button, which takes the place of Run. The run that is already
+              working still finishes.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.1.1.9">
+          <td><a href="#R.1.1.9">R.1.1.9</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Warning on the Run button</b>
+            <p>
+              User is able to see a warning sign on the Run button when the
+              workflow is missing nodes, models or files.
+            </p>
           </td>
           <td>Running</td>
         </tr>
@@ -1991,8 +2066,51 @@
             </div>
           </td>
           <td>
-            TODO: <b>Run part of a workflow</b>
-            <p>only the selected output nodes</p>
+            <b>Run part of a workflow</b>
+            <p>
+              User is able to run only the selected output nodes and what they
+              depend on, with the play button above the selection or Run Branch
+              in the right-click menu. Output nodes are nodes that save or show
+              a result.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.1.2.2">
+          <td><a href="#R.1.2.2">R.1.2.2</a></td>
+          <td>TODO</td>
+          <td>
+            <b>See what a partial run includes</b>
+            <p>
+              User is able to rest the pointer on the play button above a
+              selection to have the output nodes that would run outlined in
+              orange. Only with the classic node design.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.1.3.1">
+          <td><a href="#R.1.3.1">R.1.3.1</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Move the run bar</b>
+            <p>
+              User is able to drag the run bar away from the top by its dotted
+              handle and leave it anywhere on the screen. The place is
+              remembered.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.1.3.2">
+          <td><a href="#R.1.3.2">R.1.3.2</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Dock the run bar at the top</b>
+            <p>
+              User is able to drag a floating run bar back onto the Dock to top
+              area.
+            </p>
           </td>
           <td>Running</td>
         </tr>
@@ -2020,7 +2138,10 @@
           </td>
           <td>
             <b>Follow the overall progress</b>
-            <p>User is able to see how far the whole run is.</p>
+            <p>
+              User is able to see how far the whole run is, as a bar and a
+              percentage below the run bar.
+            </p>
           </td>
           <td>Running</td>
         </tr>
@@ -2048,14 +2169,229 @@
           </td>
           <td>
             <b>See which node is working</b>
-            <p>User is able to see which node is working, and how far it is.</p>
+            <p>
+              User is able to see the name of the node that is working and how
+              far it is, below the run bar.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.2.1.3">
+          <td><a href="#R.2.1.3">R.2.1.3</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Progress on the node itself</b>
+            <p>
+              User is able to see the working node outlined on the canvas, with
+              a bar at its top that fills as it works.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.2.1.4">
+          <td><a href="#R.2.1.4">R.2.1.4</a></td>
+          <td>
+            <button popovertarget="R.2.1.4-large">
+              <img
+                src="screenshots/r-progress-in-the-browser-tab-title.webp"
+                alt="Progress in the browser tab title"
+                width="280"
+                height="71"
+                loading="lazy"
+              />
+            </button>
+            <div id="R.2.1.4-large" popover>
+              <button popovertarget="R.2.1.4-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/r-progress-in-the-browser-tab-title.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Progress in the browser tab title</b>
+            <p>
+              User is able to read the overall progress, the working node and
+              its progress in the title of the browser tab.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.2.1.5">
+          <td><a href="#R.2.1.5">R.2.1.5</a></td>
+          <td>
+            <button popovertarget="R.2.1.5-large">
+              <img
+                src="screenshots/r-progress-in-the-browser-tab-icon.webp"
+                alt="Progress in the browser tab icon"
+                width="280"
+                height="112"
+                loading="lazy"
+              />
+            </button>
+            <div id="R.2.1.5-large" popover>
+              <button popovertarget="R.2.1.5-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/r-progress-in-the-browser-tab-icon.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Progress in the browser tab icon</b>
+            <p>
+              User is able to see the logo in the browser tab fill up in ten
+              steps during a run.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.2.1.6">
+          <td><a href="#R.2.1.6">R.2.1.6</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Run state on other workflow tabs</b>
+            <p>
+              User is able to see on the tabs of other open workflows whether
+              their run is working, finished or failed.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.2.1.7">
+          <td><a href="#R.2.1.7">R.2.1.7</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Peek at a result from another tab</b>
+            <p>
+              User is able to rest the pointer on another workflow tab to see
+              its last picture and how its run went.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.2.1.8">
+          <td><a href="#R.2.1.8">R.2.1.8</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Status text on a node</b>
+            <p>
+              User is able to read short messages that a node shows while it
+              works, such as the size of a picture or the state of a paid model.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.2.1.9">
+          <td><a href="#R.2.1.9">R.2.1.9</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Thin progress bar in the run bar</b>
+            <p>
+              User is able to see the progress as a thin line at the bottom of
+              the run bar, with the total and the working node written below it.
+              Takes the place of the progress panel when the job history is
+              docked. Experimental. Off by default.
+            </p>
           </td>
           <td>Running</td>
         </tr>
         <tr id="R.2.2.1">
           <td><a href="#R.2.2.1">R.2.2.1</a></td>
           <td>TODO</td>
-          <td>TODO: <b>Live previews</b></td>
+          <td>
+            <b>Live previews</b>
+            <p>
+              User is able to watch the picture take shape on the sampler node
+              while it is being made. Can also be turned on for everyone when
+              the server is started. Off by default.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.2.2.2">
+          <td><a href="#R.2.2.2">R.2.2.2</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Live previews in the job list</b>
+            <p>
+              User is able to see the unfinished picture of a running job next
+              to its entry in the job list. Off by default.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.2.3.1">
+          <td><a href="#R.2.3.1">R.2.3.1</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Notice that a run was added</b>
+            <p>
+              User is able to see a short notice when a run joins the queue,
+              with the number of runs when there are several.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.2.3.2">
+          <td><a href="#R.2.3.2">R.2.3.2</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Notice that a run finished</b>
+            <p>
+              User is able to see a short notice with a small picture of the
+              result when a run finishes.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.2.3.3">
+          <td><a href="#R.2.3.3">R.2.3.3</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Notice that a run failed</b>
+            <p>User is able to see a short notice when a run fails.</p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.2.3.4">
+          <td><a href="#R.2.3.4">R.2.3.4</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Notice that the connection was lost</b>
+            <p>
+              User is able to see when the app has lost its connection to the
+              server and when the connection is back.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.2.4.1">
+          <td><a href="#R.2.4.1">R.2.4.1</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Cancel from the progress panel</b>
+            <p>
+              User is able to rest the pointer on the progress panel to cancel
+              everything that is running with one button.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.2.4.2">
+          <td><a href="#R.2.4.2">R.2.4.2</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Clear the queue from the progress panel</b>
+            <p>
+              User is able to remove all waiting runs with one button in the
+              progress panel.
+            </p>
+          </td>
           <td>Running</td>
         </tr>
         <tr id="R.3.1.1">
@@ -2064,7 +2400,7 @@
             <button popovertarget="R.3.1.1-large">
               <img
                 src="screenshots/job-queue.webp"
-                alt="Job queue and history"
+                alt="Open the job queue and history"
                 width="200"
                 height="200"
                 loading="lazy"
@@ -2080,15 +2416,431 @@
               </button>
             </div>
           </td>
-          <td>TODO: <b>Job queue and history</b></td>
+          <td>
+            <b>Open the job queue and history</b>
+            <p>
+              User is able to open a list of waiting, running and finished jobs
+              with the "active" button in the run bar. A job is one run of a
+              workflow.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.3.1.2">
+          <td><a href="#R.3.1.2">R.3.1.2</a></td>
+          <td>TODO</td>
+          <td>
+            <b>See how many jobs are active</b>
+            <p>
+              User is able to see the number of running and waiting jobs in the
+              run bar, with a pulsing dot while there are any.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.3.1.3">
+          <td><a href="#R.3.1.3">R.3.1.3</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Show only finished or failed jobs</b>
+            <p>
+              User is able to switch the job list between All, Completed and
+              Failed. Failed appears once there is a failed job.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.3.1.4">
+          <td><a href="#R.3.1.4">R.3.1.4</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Show only jobs of this workflow</b>
+            <p>
+              User is able to limit the job list to the workflow that is open.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.3.1.5">
+          <td><a href="#R.3.1.5">R.3.1.5</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Sort the job list</b>
+            <p>
+              User is able to sort jobs by the newest or by the longest
+              generation time.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.3.1.6">
+          <td><a href="#R.3.1.6">R.3.1.6</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Dock the job history in the sidebar</b>
+            <p>
+              User is able to keep the job list as a panel of its own in the
+              sidebar, with the number of active jobs on its icon. Off by
+              default. Turned on in the menu of the job list. Experimental.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.3.1.7">
+          <td><a href="#R.3.1.7">R.3.1.7</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Search jobs</b>
+            <p>
+              User is able to find a job by its ID or file name in the docked
+              job history. Experimental. Off by default.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.3.1.8">
+          <td><a href="#R.3.1.8">R.3.1.8</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Show or hide the run progress bar</b>
+            <p>
+              User is able to show or hide the thin progress bar of the run bar
+              in the menu of the job list. Has an effect while the job history
+              is docked. Experimental.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.3.1.9">
+          <td><a href="#R.3.1.9">R.3.1.9</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Go from the job list to Assets</b>
+            <p>
+              User is able to open the Assets panel with a button in the job
+              list.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.3.1.10">
+          <td><a href="#R.3.1.10">R.3.1.10</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Jobs grouped by day</b>
+            <p>User is able to see jobs under headings for the day they ran.</p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.3.2.1">
+          <td><a href="#R.3.2.1">R.3.2.1</a></td>
+          <td>TODO</td>
+          <td>
+            <b>See the details of a job</b>
+            <p>
+              User is able to rest the pointer on a job to see its workflow, its
+              ID, when it was queued and how long it took.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.3.2.2">
+          <td><a href="#R.3.2.2">R.3.2.2</a></td>
+          <td>TODO</td>
+          <td>
+            <b>See when a running job should finish</b>
+            <p>
+              User is able to see roughly how long a running job still needs,
+              based on earlier runs.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.3.2.3">
+          <td><a href="#R.3.2.3">R.3.2.3</a></td>
+          <td>TODO</td>
+          <td>
+            <b>See when a waiting job should start</b>
+            <p>
+              User is able to see how many jobs are ahead of a waiting one and
+              roughly when it starts. Comfy Cloud only.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.3.2.4">
+          <td><a href="#R.3.2.4">R.3.2.4</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Look at the result of a job</b>
+            <p>
+              User is able to open the result of a finished job in the large
+              viewer by clicking its thumbnail or double-clicking the row.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.3.2.5">
+          <td><a href="#R.3.2.5">R.3.2.5</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Find the files of a job in Assets</b>
+            <p>
+              User is able to press View on a finished job to open the Assets
+              panel with its files selected.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.3.2.6">
+          <td><a href="#R.3.2.6">R.3.2.6</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Go to the workflow of a running job</b>
+            <p>
+              User is able to click a running job to switch to the workflow tab
+              it was started from.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.3.2.7">
+          <td><a href="#R.3.2.7">R.3.2.7</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Open the workflow of a job</b>
+            <p>
+              User is able to open the workflow of a job in a new tab, exactly
+              as it was when it ran.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.3.2.8">
+          <td><a href="#R.3.2.8">R.3.2.8</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Export the workflow of a job</b>
+            <p>
+              User is able to save the workflow of a finished job as a file.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.3.2.9">
+          <td><a href="#R.3.2.9">R.3.2.9</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Use the result of a job as input</b>
+            <p>
+              User is able to add the result of a job to the open workflow as a
+              loader node.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.3.2.10">
+          <td><a href="#R.3.2.10">R.3.2.10</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Download the result of a job</b>
+            <p>
+              User is able to download the result of a job from the job list.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.3.2.11">
+          <td><a href="#R.3.2.11">R.3.2.11</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Copy the ID of a job</b>
+            <p>
+              User is able to copy the ID of a job, for example for a support
+              request.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.3.2.12">
+          <td><a href="#R.3.2.12">R.3.2.12</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Read and copy why a job failed</b>
+            <p>
+              User is able to read the error message of a failed job in its
+              details and copy it.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.3.2.13">
+          <td><a href="#R.3.2.13">R.3.2.13</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Report the error of a failed job</b>
+            <p>
+              User is able to open the full error report of a failed job, ready
+              to copy or to look up.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.3.2.14">
+          <td><a href="#R.3.2.14">R.3.2.14</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Ask the agent about a failed job</b>
+            <p>
+              User is able to hand a failed job to the AI agent and ask it what
+              went wrong. Needs a Comfy account. Needs a start option on the
+              server.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.3.2.15">
+          <td><a href="#R.3.2.15">R.3.2.15</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Model downloads of a job</b>
+            <p>
+              User is able to see which model a waiting job is downloading and
+              how far the download is. Comfy Cloud only.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.3.2.16">
+          <td><a href="#R.3.2.16">R.3.2.16</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Compute time of a job</b>
+            <p>
+              User is able to see how many hours of computing a finished or
+              failed job used. Comfy Cloud only.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.3.3.1">
+          <td><a href="#R.3.3.1">R.3.3.1</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Cancel one job</b>
+            <p>
+              User is able to cancel a single waiting or running job from the
+              job list.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.3.3.2">
+          <td><a href="#R.3.3.2">R.3.3.2</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Clear the queue</b>
+            <p>
+              User is able to remove all waiting jobs with Clear queue in the
+              job list or by right-clicking the "active" button.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.3.3.3">
+          <td><a href="#R.3.3.3">R.3.3.3</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Remove a failed or canceled job</b>
+            <p>
+              User is able to remove one failed or canceled job from the list.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.3.3.4">
+          <td><a href="#R.3.3.4">R.3.3.4</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Clear the job history</b>
+            <p>
+              User is able to empty the list of finished and failed jobs, while
+              the files they made stay on disk.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.3.4.1">
+          <td><a href="#R.3.4.1">R.3.4.1</a></td>
+          <td>TODO</td>
+          <td>
+            <b>See jobs on hold</b>
+            <p>
+              User is able to see which jobs wait because a budget is used up,
+              in a tab of their own. Comfy Cloud only. Needs a team workspace.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.3.4.2">
+          <td><a href="#R.3.4.2">R.3.4.2</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Resume a job on hold</b>
+            <p>
+              User is able to start a job on hold with its Resume button. Comfy
+              Cloud only. Needs a team workspace.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.3.4.3">
+          <td><a href="#R.3.4.3">R.3.4.3</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Resume all jobs on hold</b>
+            <p>
+              User is able to resume every job on hold from one notice, and read
+              why some could not start. Comfy Cloud only. Needs a team
+              workspace.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.3.4.4">
+          <td><a href="#R.3.4.4">R.3.4.4</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Select several jobs on hold</b>
+            <p>
+              User is able to tick several jobs on hold and resume or cancel
+              them together. Comfy Cloud only. Needs a team workspace.
+            </p>
+          </td>
           <td>Running</td>
         </tr>
         <tr id="R.4.1.1">
           <td><a href="#R.4.1.1">R.4.1.1</a></td>
           <td>TODO</td>
           <td>
-            TODO: <b>Free up memory</b>
-            <p>unload models</p>
+            <b>Unload models</b>
+            <p>
+              User is able to free memory by unloading all models with Unload
+              Models in the Edit menu. Not offered on Comfy Cloud.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
+        <tr id="R.4.1.2">
+          <td><a href="#R.4.1.2">R.4.1.2</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Unload models and forget results</b>
+            <p>
+              User is able to free even more memory by also dropping the kept
+              results of earlier runs. The next run starts from the beginning.
+              Not offered on Comfy Cloud.
+            </p>
           </td>
           <td>Running</td>
         </tr>
@@ -2113,8 +2865,8 @@
           <td>
             <b>Browse generated files</b>
             <p>
-              User is able to browse the files that runs have made. Opens from
-              Assets in the left sidebar, or with the A key.
+              User is able to browse the files that runs have made, in the
+              Assets panel of the left sidebar or with the A key.
             </p>
           </td>
           <td>Assets</td>
@@ -2124,7 +2876,10 @@
           <td>TODO</td>
           <td>
             <b>Browse imported files</b>
-            <p>User is able to browse the files brought in from elsewhere.</p>
+            <p>
+              User is able to browse the files brought in from elsewhere, in the
+              Imported tab of the Assets panel.
+            </p>
           </td>
           <td>Assets</td>
         </tr>
@@ -2133,7 +2888,7 @@
           <td>TODO</td>
           <td>
             <b>Search files</b>
-            <p>User is able to search files by name.</p>
+            <p>User is able to search files by name in the Assets panel.</p>
           </td>
           <td>Assets</td>
         </tr>
@@ -2141,9 +2896,128 @@
           <td><a href="#A.1.1.4">A.1.1.4</a></td>
           <td>TODO</td>
           <td>
-            <b>Change the view</b>
+            <b>Change the size of the pictures</b>
             <p>
-              User is able to switch between a list and small or large pictures.
+              User is able to switch the Assets panel between small and large
+              pictures.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.1.5">
+          <td><a href="#A.1.1.5">A.1.1.5</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Show files as a list</b>
+            <p>
+              User is able to show the files as a compact list with small
+              pictures, names and run times.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.1.6">
+          <td><a href="#A.1.1.6">A.1.1.6</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Read the facts of a file</b>
+            <p>
+              User is able to read the name, run time, format and size of a file
+              below its picture.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.1.7">
+          <td><a href="#A.1.1.7">A.1.1.7</a></td>
+          <td>TODO</td>
+          <td>
+            <b>See all files of one run</b>
+            <p>
+              User is able to open all files that one run has made, with the
+              stack button on their shared card. The run time and the job ID
+              stand at the top, with an arrow to go back.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.1.8">
+          <td><a href="#A.1.1.8">A.1.1.8</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Unfold a run in the list</b>
+            <p>
+              User is able to unfold and fold the files of one run right inside
+              the list view.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.1.9">
+          <td><a href="#A.1.1.9">A.1.1.9</a></td>
+          <td>TODO</td>
+          <td>
+            <b>New files appear by themselves</b>
+            <p>
+              User is able to watch new files appear at the top of the Assets
+              panel as soon as a run finishes.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.1.10">
+          <td><a href="#A.1.1.10">A.1.1.10</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Count of new files on the Assets icon</b>
+            <p>
+              User is able to see on the Assets icon how many files were made
+              since the panel was last open. Comes with the docked job history.
+              Experimental. Off by default.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.1.11">
+          <td><a href="#A.1.1.11">A.1.1.11</a></td>
+          <td>
+            <button popovertarget="A.1.1.11-large">
+              <img
+                src="screenshots/a-sort-files.webp"
+                alt="Sort files"
+                width="222"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="A.1.1.11-large" popover>
+              <button popovertarget="A.1.1.11-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/a-sort-files.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Sort files</b>
+            <p>
+              User is able to sort the files by date or by name, in both
+              directions. Always available on Comfy Cloud. Needs a start option
+              on the server.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.1.12">
+          <td><a href="#A.1.1.12">A.1.1.12</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Sort files by generation time</b>
+            <p>
+              User is able to sort the generated files by how long they took to
+              make. Comfy Cloud only.
             </p>
           </td>
           <td>Assets</td>
@@ -2172,7 +3046,10 @@
           </td>
           <td>
             <b>Download a file</b>
-            <p>User is able to download a file.</p>
+            <p>
+              User is able to download a file with the arrow button on its
+              picture or the Download entry of its menu.
+            </p>
           </td>
           <td>Assets</td>
         </tr>
@@ -2200,7 +3077,11 @@
           </td>
           <td>
             <b>Add a file to the workflow</b>
-            <p>User is able to add a file to the workflow as a node.</p>
+            <p>
+              User is able to add a file to the workflow as a loader node, with
+              Insert as node in workflow in its menu. Pictures, videos, sounds
+              and 3D models each get the matching node.
+            </p>
           </td>
           <td>Assets</td>
         </tr>
@@ -2228,7 +3109,326 @@
           </td>
           <td>
             <b>Open the workflow behind a file</b>
-            <p>User is able to open the workflow that made a file.</p>
+            <p>
+              User is able to open the workflow that made a file in a new tab.
+              Also works for imported files that carry a workflow.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.2.4">
+          <td><a href="#A.1.2.4">A.1.2.4</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Export the workflow of a file</b>
+            <p>
+              User is able to save the workflow that made a file as a workflow
+              file under a name of choice.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.2.5">
+          <td><a href="#A.1.2.5">A.1.2.5</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Copy the job ID of a file</b>
+            <p>User is able to copy the ID of the run that made a file.</p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.2.6">
+          <td><a href="#A.1.2.6">A.1.2.6</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Delete a generated file</b>
+            <p>
+              User is able to remove a generated file from the Assets panel
+              after a confirmation. On a self-hosted server only the entry goes,
+              the file stays on disk.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.2.7">
+          <td><a href="#A.1.2.7">A.1.2.7</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Drag a file onto the canvas</b>
+            <p>
+              User is able to drag a file from the Assets panel onto the canvas
+              to open the workflow stored in it. A file without a workflow
+              becomes a loader node. Holding Alt always makes a node.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.2.8">
+          <td><a href="#A.1.2.8">A.1.2.8</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Use a result as input</b>
+            <p>
+              User is able to drag a file from the Assets panel onto a loader
+              node to use it as the input of that node.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.2.9">
+          <td><a href="#A.1.2.9">A.1.2.9</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Delete an imported file</b>
+            <p>
+              User is able to delete an imported file for good. Loader nodes
+              that used it are emptied. Comfy Cloud only.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.3.1">
+          <td><a href="#A.1.3.1">A.1.3.1</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Select several files</b>
+            <p>
+              User is able to select more than one file with Ctrl+click or the
+              round check mark on each picture.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.3.2">
+          <td><a href="#A.1.3.2">A.1.3.2</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Select a range of files</b>
+            <p>
+              User is able to select all files between two clicks by holding
+              Shift.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.3.3">
+          <td><a href="#A.1.3.3">A.1.3.3</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Select files with a frame</b>
+            <p>
+              User is able to drag a frame over several files to select them.
+              Shift adds to the selection, Ctrl+Shift takes away from it.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.3.4">
+          <td><a href="#A.1.3.4">A.1.3.4</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Select all files</b>
+            <p>
+              User is able to select all files in the panel with Ctrl+A while
+              the pointer rests on it.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.3.5">
+          <td><a href="#A.1.3.5">A.1.3.5</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Clear the selection</b>
+            <p>
+              User is able to clear the selection with the X in the bar below or
+              a click on an empty spot.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.3.6">
+          <td><a href="#A.1.3.6">A.1.3.6</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Download several files</b>
+            <p>User is able to download all selected files at once.</p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.3.7">
+          <td><a href="#A.1.3.7">A.1.3.7</a></td>
+          <td>
+            <button popovertarget="A.1.3.7-large">
+              <img
+                src="screenshots/a-download-several-files-as-one-zip.webp"
+                alt="Download several files as one ZIP"
+                width="280"
+                height="130"
+                loading="lazy"
+              />
+            </button>
+            <div id="A.1.3.7-large" popover>
+              <button popovertarget="A.1.3.7-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/a-download-several-files-as-one-zip.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Download several files as one ZIP</b>
+            <p>
+              User is able to get several files as one ZIP file, follow how far
+              it is and download it again. Always available on Comfy Cloud.
+              Needs a start option on the server.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.3.8">
+          <td><a href="#A.1.3.8">A.1.3.8</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Delete several files</b>
+            <p>
+              User is able to delete all selected files at once after a
+              confirmation that lists them.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.3.9">
+          <td><a href="#A.1.3.9">A.1.3.9</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Add several files as nodes</b>
+            <p>
+              User is able to add every selected file to the workflow as a
+              loader node of its own.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.3.10">
+          <td><a href="#A.1.3.10">A.1.3.10</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Open several workflows</b>
+            <p>
+              User is able to open the workflows of all selected files, each in
+              a tab of its own.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.3.11">
+          <td><a href="#A.1.3.11">A.1.3.11</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Export several workflows</b>
+            <p>
+              User is able to save the workflows of all selected files as
+              workflow files.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.4.1">
+          <td><a href="#A.1.4.1">A.1.4.1</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Play a video in the panel</b>
+            <p>
+              User is able to play a video right on its card in the Assets
+              panel.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.4.2">
+          <td><a href="#A.1.4.2">A.1.4.2</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Play a sound in the panel</b>
+            <p>
+              User is able to play a sound on its card, and click its waveform
+              to jump to another point.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.4.3">
+          <td><a href="#A.1.4.3">A.1.4.3</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Read the start of a text file</b>
+            <p>
+              User is able to read the first lines of a text file on its card.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.4.4">
+          <td><a href="#A.1.4.4">A.1.4.4</a></td>
+          <td>TODO</td>
+          <td>
+            <b>See a picture of a 3D model</b>
+            <p>
+              User is able to see a small picture of a 3D model on its card.
+              Always available on Comfy Cloud. Without it the card shows a plain
+              box. Needs a start option on the server.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.5.1">
+          <td><a href="#A.1.5.1">A.1.5.1</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Filter files by kind</b>
+            <p>
+              User is able to show only pictures, videos, sounds, 3D models or
+              text files. Comfy Cloud only.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.5.2">
+          <td><a href="#A.1.5.2">A.1.5.2</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Filter files by date</b>
+            <p>
+              User is able to show only files from today, the past 7 or 30 days,
+              or this year. Comfy Cloud only.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.5.3">
+          <td><a href="#A.1.5.3">A.1.5.3</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Find a filter by typing</b>
+            <p>
+              User is able to type in the filter menu to find a filter quickly.
+              Comfy Cloud only.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.1.5.4">
+          <td><a href="#A.1.5.4">A.1.5.4</a></td>
+          <td>TODO</td>
+          <td>
+            <b>See and remove file filters</b>
+            <p>
+              User is able to see the active filters as labels below the search
+              box and remove one or all of them. Comfy Cloud only.
+            </p>
           </td>
           <td>Assets</td>
         </tr>
@@ -2256,14 +3456,665 @@
           </td>
           <td>
             <b>View a file at full size</b>
-            <p>User is able to view a file at full size.</p>
+            <p>
+              User is able to view a file at full size by double-clicking its
+              picture or with Inspect asset in its menu.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.2.1.2">
+          <td><a href="#A.2.1.2">A.2.1.2</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Step through the files</b>
+            <p>
+              User is able to go to the next or previous file with the arrow
+              buttons or the arrow keys.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.2.1.3">
+          <td><a href="#A.2.1.3">A.2.1.3</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Close the viewer</b>
+            <p>
+              User is able to close the viewer with Escape, the X, or a click
+              beside the picture.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.2.1.4">
+          <td><a href="#A.2.1.4">A.2.1.4</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Watch a video in the viewer</b>
+            <p>
+              User is able to watch a video large, with the usual controls for
+              time, volume and full screen.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.2.1.5">
+          <td><a href="#A.2.1.5">A.2.1.5</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Listen to a sound in the viewer</b>
+            <p>
+              User is able to listen to a sound in a large player that shows its
+              waveform.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.2.1.6">
+          <td><a href="#A.2.1.6">A.2.1.6</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Jump within a sound</b>
+            <p>
+              User is able to click the line below the waveform to jump, or go
+              to the start or the end with a button.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.2.1.7">
+          <td><a href="#A.2.1.7">A.2.1.7</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Change the volume of a sound</b>
+            <p>
+              User is able to set the volume of a sound with a slider or mute
+              it.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.2.1.8">
+          <td><a href="#A.2.1.8">A.2.1.8</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Read a text file in the viewer</b>
+            <p>User is able to read a whole text file in the viewer.</p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.2.1.9">
+          <td><a href="#A.2.1.9">A.2.1.9</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Open a 3D model from the panel</b>
+            <p>
+              User is able to open a 3D model from the Assets panel in the large
+              3D viewer.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.2.1.10">
+          <td><a href="#A.2.1.10">A.2.1.10</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Pick results of a node to download</b>
+            <p>
+              User is able to choose in a list which results of a node to
+              download when it has several.
+            </p>
           </td>
           <td>Assets</td>
         </tr>
         <tr id="A.2.2.1">
           <td><a href="#A.2.2.1">A.2.2.1</a></td>
           <td>TODO</td>
-          <td>TODO: <b>HDR viewer</b></td>
+          <td>
+            <b>HDR viewer</b>
+            <p>
+              User is able to open EXR and HDR files, which hold more light than
+              a screen can show, in a viewer of their own.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.2.2.2">
+          <td><a href="#A.2.2.2">A.2.2.2</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Change the exposure</b>
+            <p>
+              User is able to make an HDR picture brighter or darker to see
+              detail in the dark and bright parts.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.2.2.3">
+          <td><a href="#A.2.2.3">A.2.2.3</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Set the exposure automatically</b>
+            <p>
+              User is able to let the viewer choose a fitting exposure with Auto
+              exposure.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.2.2.4">
+          <td><a href="#A.2.2.4">A.2.2.4</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Look at a single channel</b>
+            <p>
+              User is able to look at only the red, green or blue part, the
+              transparency or the brightness of an HDR picture.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.2.2.5">
+          <td><a href="#A.2.2.5">A.2.2.5</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Choose the color range of the file</b>
+            <p>
+              User is able to tell the viewer which color range the file was
+              made for, with Source gamut.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.2.2.6">
+          <td><a href="#A.2.2.6">A.2.2.6</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Smooth color steps</b>
+            <p>
+              User is able to switch on Dither to hide visible steps in soft
+              color changes.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.2.2.7">
+          <td><a href="#A.2.2.7">A.2.2.7</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Mark parts that are too bright or dark</b>
+            <p>
+              User is able to have the parts marked that are too bright or too
+              dark for the screen.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.2.2.8">
+          <td><a href="#A.2.2.8">A.2.2.8</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Show transparent parts</b>
+            <p>
+              User is able to show a checkerboard behind the transparent parts
+              of an HDR picture.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.2.2.9">
+          <td><a href="#A.2.2.9">A.2.2.9</a></td>
+          <td>TODO</td>
+          <td>
+            <b>See the histogram</b>
+            <p>
+              User is able to see how the brightness values of an HDR picture
+              are spread, as a curve.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.2.2.10">
+          <td><a href="#A.2.2.10">A.2.2.10</a></td>
+          <td>TODO</td>
+          <td>
+            <b>See the statistics of a picture</b>
+            <p>
+              User is able to see the size and the lowest, highest and average
+              value of an HDR picture. Values that are not valid numbers are
+              counted in red.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.2.2.11">
+          <td><a href="#A.2.2.11">A.2.2.11</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Read the value of a single pixel</b>
+            <p>
+              User is able to rest the pointer on an HDR picture to read the
+              position and exact values of that pixel.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.2.2.12">
+          <td><a href="#A.2.2.12">A.2.2.12</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Zoom and move an HDR picture</b>
+            <p>
+              User is able to zoom an HDR picture with the mouse wheel and drag
+              it around.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.2.2.13">
+          <td><a href="#A.2.2.13">A.2.2.13</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Fit an HDR picture to the window</b>
+            <p>
+              User is able to fit the whole HDR picture into the window again
+              with the Fit button.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.2.2.14">
+          <td><a href="#A.2.2.14">A.2.2.14</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Download an HDR file</b>
+            <p>
+              User is able to download the original HDR file from the viewer.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.2.3.1">
+          <td><a href="#A.2.3.1">A.2.3.1</a></td>
+          <td>
+            <button popovertarget="A.2.3.1-large">
+              <img
+                src="screenshots/a-details-window-of-a-file.webp"
+                alt="Details window of a file"
+                width="280"
+                height="180"
+                loading="lazy"
+              />
+            </button>
+            <div id="A.2.3.1-large" popover>
+              <button popovertarget="A.2.3.1-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/a-details-window-of-a-file.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Details window of a file</b>
+            <p>
+              User is able to open a file in a large window that shows its
+              details beside it. Always available on Comfy Cloud, where it takes
+              the place of the simple viewer. Needs a start option on the
+              server.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.2.3.2">
+          <td><a href="#A.2.3.2">A.2.3.2</a></td>
+          <td>
+            <button popovertarget="A.2.3.2-large">
+              <img
+                src="screenshots/a-zoom-a-picture.webp"
+                alt="Zoom a picture"
+                width="209"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="A.2.3.2-large" popover>
+              <button popovertarget="A.2.3.2-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/a-zoom-a-picture.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Zoom a picture</b>
+            <p>
+              User is able to zoom into a picture with the mouse wheel, by
+              pinching, or with the plus and minus keys. Needs a start option on
+              the server.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.2.3.3">
+          <td><a href="#A.2.3.3">A.2.3.3</a></td>
+          <td>
+            <button popovertarget="A.2.3.3-large">
+              <img
+                src="screenshots/a-pick-a-zoom-level.webp"
+                alt="Pick a zoom level"
+                width="224"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="A.2.3.3-large" popover>
+              <button popovertarget="A.2.3.3-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/a-pick-a-zoom-level.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Pick a zoom level</b>
+            <p>
+              User is able to pick Fit, 50%, 100% or 200% in the zoom menu of
+              the window. A double-click switches between Fit and 100%, the 0
+              key goes back to Fit. Needs a start option on the server.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.2.3.4">
+          <td><a href="#A.2.3.4">A.2.3.4</a></td>
+          <td>
+            <button popovertarget="A.2.3.4-large">
+              <img
+                src="screenshots/a-move-a-zoomed-picture.webp"
+                alt="Move a zoomed picture"
+                width="209"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="A.2.3.4-large" popover>
+              <button popovertarget="A.2.3.4-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/a-move-a-zoomed-picture.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Move a zoomed picture</b>
+            <p>
+              User is able to drag a zoomed picture to see another part of it.
+              Needs a start option on the server.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.2.3.5">
+          <td><a href="#A.2.3.5">A.2.3.5</a></td>
+          <td>
+            <button popovertarget="A.2.3.5-large">
+              <img
+                src="screenshots/a-jump-with-the-filmstrip.webp"
+                alt="Jump with the filmstrip"
+                width="280"
+                height="159"
+                loading="lazy"
+              />
+            </button>
+            <div id="A.2.3.5-large" popover>
+              <button popovertarget="A.2.3.5-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/a-jump-with-the-filmstrip.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Jump with the filmstrip</b>
+            <p>
+              User is able to jump to another file with the row of small
+              pictures below the large one. Needs a start option on the server.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.2.3.6">
+          <td><a href="#A.2.3.6">A.2.3.6</a></td>
+          <td>
+            <button popovertarget="A.2.3.6-large">
+              <img
+                src="screenshots/a-read-the-details-of-a-file.webp"
+                alt="Read the details of a file"
+                width="280"
+                height="189"
+                loading="lazy"
+              />
+            </button>
+            <div id="A.2.3.6-large" popover>
+              <button popovertarget="A.2.3.6-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/a-read-the-details-of-a-file.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Read the details of a file</b>
+            <p>
+              User is able to read the kind, size, date and folder of a file,
+              and the length and frame rate of a video. Needs a start option on
+              the server.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.2.3.7">
+          <td><a href="#A.2.3.7">A.2.3.7</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Copy the asset ID or content hash</b>
+            <p>
+              User is able to copy the ID of a file, or its content hash, a code
+              that identical files share. Comfy Cloud only.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.2.3.8">
+          <td><a href="#A.2.3.8">A.2.3.8</a></td>
+          <td>
+            <button popovertarget="A.2.3.8-large">
+              <img
+                src="screenshots/a-copy-the-name-of-a-file.webp"
+                alt="Copy the name of a file"
+                width="243"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="A.2.3.8-large" popover>
+              <button popovertarget="A.2.3.8-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/a-copy-the-name-of-a-file.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Copy the name of a file</b>
+            <p>
+              User is able to copy the name of a file in the menu of the details
+              window. Needs a start option on the server.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.2.3.9">
+          <td><a href="#A.2.3.9">A.2.3.9</a></td>
+          <td>
+            <button popovertarget="A.2.3.9-large">
+              <img
+                src="screenshots/a-put-a-file-into-the-selected-node.webp"
+                alt="Put a file into the selected node"
+                width="280"
+                height="130"
+                loading="lazy"
+              />
+            </button>
+            <div id="A.2.3.9-large" popover>
+              <button popovertarget="A.2.3.9-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/a-put-a-file-into-the-selected-node.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Put a file into the selected node</b>
+            <p>
+              User is able to load a file into the loader node that is selected
+              on the canvas. Needs a start option on the server.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.2.3.10">
+          <td><a href="#A.2.3.10">A.2.3.10</a></td>
+          <td>
+            <button popovertarget="A.2.3.10-large">
+              <img
+                src="screenshots/a-open-the-controls-for-hdr-and-3d-files.webp"
+                alt="Open the controls for HDR and 3D files"
+                width="238"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="A.2.3.10-large" popover>
+              <button popovertarget="A.2.3.10-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/a-open-the-controls-for-hdr-and-3d-files.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Open the controls for HDR and 3D files</b>
+            <p>
+              User is able to open the full HDR or 3D viewer from the details
+              window with the Controls button. Needs a start option on the
+              server.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.3.1.1">
+          <td><a href="#A.3.1.1">A.3.1.1</a></td>
+          <td>TODO</td>
+          <td>
+            <b>See how a file was made</b>
+            <p>
+              User is able to see when a file was made, by whom and with which
+              version of a workflow. Comfy Cloud only.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.3.1.2">
+          <td><a href="#A.3.1.2">A.3.1.2</a></td>
+          <td>TODO</td>
+          <td>
+            <b>See how the result of a job was made</b>
+            <p>
+              User is able to open How it was made in the menu of a job or of an
+              output node. Comfy Cloud only.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.3.1.3">
+          <td><a href="#A.3.1.3">A.3.1.3</a></td>
+          <td>TODO</td>
+          <td>
+            <b>See the files behind a file</b>
+            <p>
+              User is able to see which files went into a file and open each of
+              them, step by step back to the first one. Comfy Cloud only.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.3.1.4">
+          <td><a href="#A.3.1.4">A.3.1.4</a></td>
+          <td>TODO</td>
+          <td>
+            <b>See what a file was edited from</b>
+            <p>
+              User is able to see from which file an edited picture was made.
+              Comfy Cloud only.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.3.1.5">
+          <td><a href="#A.3.1.5">A.3.1.5</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Find identical files</b>
+            <p>
+              User is able to see how many files have exactly the same content
+              and open the list of them. Comfy Cloud only.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.3.1.6">
+          <td><a href="#A.3.1.6">A.3.1.6</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Export the history of a file</b>
+            <p>
+              User is able to download the full history of a file as a ZIP,
+              after seeing what it holds. Comfy Cloud only.
+            </p>
+          </td>
+          <td>Assets</td>
+        </tr>
+        <tr id="A.3.1.7">
+          <td><a href="#A.3.1.7">A.3.1.7</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Export the history of several files</b>
+            <p>
+              User is able to export the history of all selected files as one
+              ZIP, follow how far it is and cancel it. Comfy Cloud only.
+            </p>
+          </td>
           <td>Assets</td>
         </tr>
         <tr id="E.1.1.1">
@@ -2433,7 +4284,1076 @@
               </button>
             </div>
           </td>
-          <td>TODO: <b>Issues panel</b></td>
+          <td>
+            <b>Issues panel</b>
+            <p>
+              User is able to see everything that keeps a workflow from running
+              in one list, in the Issues tab of the side panel.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.1.1.2">
+          <td><a href="#I.1.1.2">I.1.1.2</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Mark on the side panel button</b>
+            <p>
+              User is able to see a red mark on the button of the side panel
+              when there are problems, and open them with one click.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.1.1.3">
+          <td><a href="#I.1.1.3">I.1.1.3</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Notice about a problem</b>
+            <p>
+              User is able to see a notice as soon as something is wrong, and
+              open the details or close it.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.1.1.4">
+          <td><a href="#I.1.1.4">I.1.1.4</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Error button on a node</b>
+            <p>
+              User is able to open the list of problems with the Error button at
+              the bottom of a node. Needs Nodes 2.0.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.1.1.5">
+          <td><a href="#I.1.1.5">I.1.1.5</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Nodes with problems are outlined</b>
+            <p>
+              User is able to see every node with a problem outlined on the
+              canvas. Red for errors. The newer Nodes 2.0 also use amber for
+              things that are missing.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.1.1.6">
+          <td><a href="#I.1.1.6">I.1.1.6</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Inputs without a connection are marked</b>
+            <p>
+              User is able to see a red mark on every input that still needs a
+              connection after a run was refused.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.1.1.7">
+          <td><a href="#I.1.1.7">I.1.1.7</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Problems inside a subgraph</b>
+            <p>
+              User is able to see a subgraph marked when a node inside it has a
+              problem, and go to that node from the list.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.1.2.1">
+          <td><a href="#I.1.2.1">I.1.2.1</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Search the issues</b>
+            <p>User is able to search the list of problems.</p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.1.2.2">
+          <td><a href="#I.1.2.2">I.1.2.2</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Filter issues by kind</b>
+            <p>
+              User is able to show only errors or only things that need setup.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.1.2.3">
+          <td><a href="#I.1.2.3">I.1.2.3</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Fold the sections of the list</b>
+            <p>
+              User is able to fold one section of the list, or all of them with
+              one button.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.1.2.4">
+          <td><a href="#I.1.2.4">I.1.2.4</a></td>
+          <td>TODO</td>
+          <td>
+            <b>See the issues of selected nodes</b>
+            <p>
+              User is able to select a node to have its problems highlighted in
+              the list.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.1.2.5">
+          <td><a href="#I.1.2.5">I.1.2.5</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Go to the node with the problem</b>
+            <p>
+              User is able to jump to the node that has the problem with the
+              target button in its row.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.1.2.6">
+          <td><a href="#I.1.2.6">I.1.2.6</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Read more about one issue</b>
+            <p>
+              User is able to unfold a short explanation of one problem with the
+              info button in its row.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.1.2.7">
+          <td><a href="#I.1.2.7">I.1.2.7</a></td>
+          <td>TODO</td>
+          <td>
+            <b>See what stopped the last run</b>
+            <p>
+              User is able to see the label Blocked last run on the problems
+              that stopped the last run.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.1.2.8">
+          <td><a href="#I.1.2.8">I.1.2.8</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Fixed issues disappear</b>
+            <p>
+              User is able to watch a problem leave the list as soon as it is
+              fixed, bypassed or deleted.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.1.2.9">
+          <td><a href="#I.1.2.9">I.1.2.9</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Issues stay with their workflow</b>
+            <p>
+              User is able to switch between open workflows and see only the
+              problems of the one on screen.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.1.2.10">
+          <td><a href="#I.1.2.10">I.1.2.10</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Get more help from the list</b>
+            <p>
+              User is able to report a problem on GitHub or contact support with
+              the links below the list.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.1.2.11">
+          <td><a href="#I.1.2.11">I.1.2.11</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Ask the agent about an issue</b>
+            <p>
+              User is able to hand one problem to the AI agent and ask how to
+              fix it. Needs a Comfy account. Needs a start option on the server.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.1.2.12">
+          <td><a href="#I.1.2.12">I.1.2.12</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Ask the agent about all issues</b>
+            <p>
+              User is able to hand all problems of the workflow to the AI agent
+              at once. Needs a Comfy account. Needs a start option on the
+              server.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.2.1.1">
+          <td><a href="#I.2.1.1">I.2.1.1</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Told about a missing connection</b>
+            <p>
+              User is able to be told which input of which node still needs a
+              connection when a run is refused.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.2.1.2">
+          <td><a href="#I.2.1.2">I.2.1.2</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Told about a wrong connection</b>
+            <p>
+              User is able to be told when a connection joins two kinds of data
+              that do not fit.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.2.1.3">
+          <td><a href="#I.2.1.3">I.2.1.3</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Told about a number out of range</b>
+            <p>
+              User is able to be told which value is too small or too large, and
+              what the limit is.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.2.1.4">
+          <td><a href="#I.2.1.4">I.2.1.4</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Told about a value that is not available</b>
+            <p>
+              User is able to be told which value a node does not accept, such
+              as an option that no longer exists.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.2.1.5">
+          <td><a href="#I.2.1.5">I.2.1.5</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Told about nodes connected in a circle</b>
+            <p>
+              User is able to be told which nodes are connected in a circle, so
+              that no run can start.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.2.1.6">
+          <td><a href="#I.2.1.6">I.2.1.6</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Told about a picture that cannot be loaded</b>
+            <p>
+              User is able to be told which node has a picture that cannot be
+              read.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.2.1.7">
+          <td><a href="#I.2.1.7">I.2.1.7</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Told that nothing would come out</b>
+            <p>
+              User is able to be told that a workflow has no node that saves or
+              shows a result.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.2.1.8">
+          <td><a href="#I.2.1.8">I.2.1.8</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Told that a paid node is switched off</b>
+            <p>
+              User is able to be told that the team has switched off a partner
+              node, a node that runs a paid model. Needs a team workspace.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.3.1.1">
+          <td><a href="#I.3.1.1">I.3.1.1</a></td>
+          <td>TODO</td>
+          <td>
+            <b>See why a run failed</b>
+            <p>
+              User is able to see which node failed and what to do about it in
+              plain words.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.3.1.2">
+          <td><a href="#I.3.1.2">I.3.1.2</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Read the error log</b>
+            <p>
+              User is able to unfold the full technical error message of a
+              failed node.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.3.1.3">
+          <td><a href="#I.3.1.3">I.3.1.3</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Copy the error report</b>
+            <p>
+              User is able to copy a full error report with the system details
+              and the workflow, ready to paste.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.3.1.4">
+          <td><a href="#I.3.1.4">I.3.1.4</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Report an error to support</b>
+            <p>
+              User is able to send an error to the support team with the Get
+              Help button.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.3.1.5">
+          <td><a href="#I.3.1.5">I.3.1.5</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Look for an error on GitHub</b>
+            <p>
+              User is able to search the known problems on GitHub for the same
+              error.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.3.1.6">
+          <td><a href="#I.3.1.6">I.3.1.6</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Error window</b>
+            <p>
+              User is able to read, search and copy a problem in a window of its
+              own, for example when a workflow file cannot be opened.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.3.1.7">
+          <td><a href="#I.3.1.7">I.3.1.7</a></td>
+          <td>TODO</td>
+          <td>
+            <b>See which extension may be the cause</b>
+            <p>
+              User is able to see the name of the custom node script that
+              probably caused a problem in the app.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.3.2.1">
+          <td><a href="#I.3.2.1">I.3.2.1</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Advice when memory runs out</b>
+            <p>
+              User is able to read that the graphics card ran out of memory, and
+              that a smaller picture or batch helps.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.3.2.2">
+          <td><a href="#I.3.2.2">I.3.2.2</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Advice on a damaged model file</b>
+            <p>
+              User is able to read that a model file is damaged or only partly
+              downloaded, and should be downloaded again.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.3.2.3">
+          <td><a href="#I.3.2.3">I.3.2.3</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Advice when models do not match</b>
+            <p>
+              User is able to read that two models of a workflow belong to
+              different families and do not work together.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.3.2.4">
+          <td><a href="#I.3.2.4">I.3.2.4</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Advice on a model of the wrong type</b>
+            <p>
+              User is able to read that a model is the wrong type for a node, or
+              too new for this version of the app.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.3.2.5">
+          <td><a href="#I.3.2.5">I.3.2.5</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Advice when a node cannot find its model</b>
+            <p>
+              User is able to read that a node looked for a model while running,
+              and where to put it.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.3.2.6">
+          <td><a href="#I.3.2.6">I.3.2.6</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Advice when the VAE is missing</b>
+            <p>
+              User is able to read that a model comes without a VAE, the part
+              that turns the result into a picture, and how to add one.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.3.2.7">
+          <td><a href="#I.3.2.7">I.3.2.7</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Advice when the text encoder is missing</b>
+            <p>
+              User is able to read that a model comes without CLIP, the part
+              that reads the prompt, and where to look.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.3.2.8">
+          <td><a href="#I.3.2.8">I.3.2.8</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Advice on a graphics card error</b>
+            <p>
+              User is able to read that the graphics card or its driver failed,
+              and to update it and restart.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.3.2.9">
+          <td><a href="#I.3.2.9">I.3.2.9</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Advice when the disk is full</b>
+            <p>
+              User is able to read that the disk is full and space is needed
+              before the next run.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.3.2.10">
+          <td><a href="#I.3.2.10">I.3.2.10</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Advice when a file is gone</b>
+            <p>
+              User is able to read that a file was not found during a run, and
+              to pick it again.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.3.2.11">
+          <td><a href="#I.3.2.11">I.3.2.11</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Advice on a missing Python package</b>
+            <p>
+              User is able to read which node needs a Python package that is not
+              installed, and how to add it.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.3.2.12">
+          <td><a href="#I.3.2.12">I.3.2.12</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Advice on network trouble</b>
+            <p>
+              User is able to read that the server could not reach the internet
+              during a run.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.3.2.13">
+          <td><a href="#I.3.2.13">I.3.2.13</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Advice when a node has a bug</b>
+            <p>
+              User is able to read that a node failed because of its own code,
+              and to update it or tell its author.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.3.2.14">
+          <td><a href="#I.3.2.14">I.3.2.14</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Told that a node ended the run</b>
+            <p>
+              User is able to read that a node stopped the run on purpose, for
+              example because a batch was complete.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.3.2.15">
+          <td><a href="#I.3.2.15">I.3.2.15</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Advice when speeding up a model fails</b>
+            <p>
+              User is able to read that the built-in model compiler failed, and
+              with which start option to switch it off.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.3.2.16">
+          <td><a href="#I.3.2.16">I.3.2.16</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Told that a request was blocked</b>
+            <p>
+              User is able to read that the provider of a paid model refused the
+              request because of its content rules. Needs a Comfy account.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.3.2.17">
+          <td><a href="#I.3.2.17">I.3.2.17</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Told that credits or the plan ran out</b>
+            <p>
+              User is able to read that a run stopped because the credits are
+              used up or the plan does not cover it. Needs a Comfy account.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.3.2.18">
+          <td><a href="#I.3.2.18">I.3.2.18</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Told that a run took too long</b>
+            <p>
+              User is able to read that a run was ended because it reached the
+              time limit of the plan or made no progress. Comfy Cloud only.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.4.1.1">
+          <td><a href="#I.4.1.1">I.4.1.1</a></td>
+          <td>TODO</td>
+          <td>
+            <b>See which nodes are missing</b>
+            <p>
+              User is able to see which nodes of a workflow are not installed,
+              sorted by the pack they come from. A pack is a set of nodes that
+              is installed together.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.4.1.2">
+          <td><a href="#I.4.1.2">I.4.1.2</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Unfold the nodes of a missing pack</b>
+            <p>
+              User is able to unfold a missing pack to see and find each of its
+              nodes on the canvas.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.4.1.3">
+          <td><a href="#I.4.1.3">I.4.1.3</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Missing nodes keep their place</b>
+            <p>
+              User is able to open a workflow with missing nodes and still see
+              them on the canvas with their connections. Nothing is lost when
+              the workflow is saved again.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.4.1.4">
+          <td><a href="#I.4.1.4">I.4.1.4</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Told that a newer version is needed</b>
+            <p>
+              User is able to read which built-in nodes need a newer version of
+              ComfyUI.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.4.1.5">
+          <td><a href="#I.4.1.5">I.4.1.5</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Told how to install missing nodes</b>
+            <p>
+              User is able to read how to add the Nodes Manager, which installs
+              missing nodes, when it is not there.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.4.1.6">
+          <td><a href="#I.4.1.6">I.4.1.6</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Install a missing pack</b>
+            <p>
+              User is able to install the pack of a missing node with one click.
+              Needs the Nodes Manager.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.4.1.7">
+          <td><a href="#I.4.1.7">I.4.1.7</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Install all missing packs</b>
+            <p>
+              User is able to install every missing pack of a workflow at once.
+              Needs the Nodes Manager.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.4.1.8">
+          <td><a href="#I.4.1.8">I.4.1.8</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Restart to use new nodes</b>
+            <p>
+              User is able to restart the server with Apply Changes after
+              installing packs. Needs the Nodes Manager.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.4.1.9">
+          <td><a href="#I.4.1.9">I.4.1.9</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Look up a missing pack</b>
+            <p>
+              User is able to open a missing pack in the Nodes Manager to read
+              about it before installing. Needs the Nodes Manager.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.4.1.10">
+          <td><a href="#I.4.1.10">I.4.1.10</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Bring missing nodes to the cloud</b>
+            <p>
+              User is able to set up a server on Comfy Cloud that has the
+              missing nodes. Comfy Cloud only.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.4.2.1">
+          <td><a href="#I.4.2.1">I.4.2.1</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Replace a missing node with its successor</b>
+            <p>
+              User is able to replace a node that no longer exists with the
+              built-in node that took its place. Values and connections are
+              kept.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.4.2.2">
+          <td><a href="#I.4.2.2">I.4.2.2</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Replace all missing nodes at once</b>
+            <p>
+              User is able to replace all nodes that have a successor with one
+              button.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.4.2.3">
+          <td><a href="#I.4.2.3">I.4.2.3</a></td>
+          <td>TODO</td>
+          <td>
+            <b>See outdated nodes</b>
+            <p>
+              User is able to see which nodes of a workflow still run but have a
+              newer replacement.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.4.2.4">
+          <td><a href="#I.4.2.4">I.4.2.4</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Update outdated nodes</b>
+            <p>
+              User is able to replace outdated nodes with their newer versions,
+              one kind at a time or all at once. Values and connections are
+              kept.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.4.3.1">
+          <td><a href="#I.4.3.1">I.4.3.1</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Replace custom nodes with built-in ones</b>
+            <p>
+              User is able to replace certain custom nodes with the built-in
+              node that does the same, in the Repair part of the right-click
+              menu.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.4.3.2">
+          <td><a href="#I.4.3.2">I.4.3.2</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Turn a Reroute node into a link point</b>
+            <p>
+              User is able to turn an old Reroute node into a movable point on
+              its link, with Convert to Link Reroute in its right-click menu.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.4.3.3">
+          <td><a href="#I.4.3.3">I.4.3.3</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Turn all Reroute nodes into link points</b>
+            <p>
+              User is able to turn every old Reroute node of a workflow into
+              points on links at once.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.4.3.4">
+          <td><a href="#I.4.3.4">I.4.3.4</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Turn Set and Get nodes into named links</b>
+            <p>
+              User is able to turn pairs of Set and Get nodes from a custom pack
+              into links with a name.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.5.1.1">
+          <td><a href="#I.5.1.1">I.5.1.1</a></td>
+          <td>TODO</td>
+          <td>
+            <b>See which models are missing</b>
+            <p>
+              User is able to see which models a workflow needs that are not
+              there, with their folder and size.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.5.1.2">
+          <td><a href="#I.5.1.2">I.5.1.2</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Download a missing model</b>
+            <p>
+              User is able to download a missing model with the button in its
+              row. On a self-hosted server the browser saves it, and it goes
+              into the named folder by hand.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.5.1.3">
+          <td><a href="#I.5.1.3">I.5.1.3</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Download all missing models</b>
+            <p>
+              User is able to download all missing models at once and see how
+              large they are together.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.5.1.4">
+          <td><a href="#I.5.1.4">I.5.1.4</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Check again after adding a model</b>
+            <p>
+              User is able to have the app look again for models that were put
+              in place in the meantime.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.5.1.5">
+          <td><a href="#I.5.1.5">I.5.1.5</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Copy the address of a missing model</b>
+            <p>
+              User is able to copy the download address of a missing model, or
+              its name when it has no address.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.5.1.6">
+          <td><a href="#I.5.1.6">I.5.1.6</a></td>
+          <td>TODO</td>
+          <td>
+            <b>See which nodes use a missing model</b>
+            <p>
+              User is able to see how many nodes need the same missing model and
+              jump to each of them.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.5.1.7">
+          <td><a href="#I.5.1.7">I.5.1.7</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Ask for access to a protected model</b>
+            <p>
+              User is able to open the page of a model that needs a sign-in and
+              a license before it can be downloaded.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.5.1.8">
+          <td><a href="#I.5.1.8">I.5.1.8</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Use a similar model instead</b>
+            <p>
+              User is able to use a model that is already on the server in place
+              of a missing one.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.5.1.9">
+          <td><a href="#I.5.1.9">I.5.1.9</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Missing models replaced on their own</b>
+            <p>
+              User is able to have a missing model replaced by the same file
+              from another folder, and read what was changed. Off by default.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.5.1.10">
+          <td><a href="#I.5.1.10">I.5.1.10</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Ask the agent about a missing model</b>
+            <p>
+              User is able to ask the AI agent for help with one missing model
+              or one missing pack. Needs a Comfy account. Needs a start option
+              on the server.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.5.2.1">
+          <td><a href="#I.5.2.1">I.5.2.1</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Follow a model download</b>
+            <p>
+              User is able to see how far the download of a missing model is,
+              right in its row. Desktop app only.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.5.2.2">
+          <td><a href="#I.5.2.2">I.5.2.2</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Pause a model download</b>
+            <p>
+              User is able to pause the download of a missing model and continue
+              it later. Desktop app only.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.5.2.3">
+          <td><a href="#I.5.2.3">I.5.2.3</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Cancel a model download</b>
+            <p>
+              User is able to cancel the download of a missing model. Desktop
+              app only.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.5.2.4">
+          <td><a href="#I.5.2.4">I.5.2.4</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Retry a failed model download</b>
+            <p>
+              User is able to start a failed download of a missing model again.
+              Desktop app only.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.5.2.5">
+          <td><a href="#I.5.2.5">I.5.2.5</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Import a missing model to the cloud</b>
+            <p>
+              User is able to bring a missing model to Comfy Cloud from its row
+              in the list and see when it is ready. Comfy Cloud only.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.6.1.1">
+          <td><a href="#I.6.1.1">I.6.1.1</a></td>
+          <td>TODO</td>
+          <td>
+            <b>See which input files are missing</b>
+            <p>
+              User is able to see which pictures, videos or sounds a workflow
+              needs that are not on the server, and go to their nodes.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.7.1.1">
+          <td><a href="#I.7.1.1">I.7.1.1</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Warning about versions that do not fit</b>
+            <p>
+              User is able to be warned when the interface is too old or too new
+              for the server, with a link to update instructions. A closed
+              warning stays away for seven days.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.7.1.2">
+          <td><a href="#I.7.1.2">I.7.1.2</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Broken links are repaired</b>
+            <p>
+              User is able to have broken links in a workflow file repaired
+              while it opens, and read how many were fixed. Off by default.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
+        <tr id="I.7.1.3">
+          <td><a href="#I.7.1.3">I.7.1.3</a></td>
+          <td>TODO</td>
+          <td>
+            <b>Start without custom nodes</b>
+            <p>
+              User is able to open the app without the scripts of custom nodes
+              by adding ?safe to its address, to find out whether one of them is
+              the problem.
+            </p>
+          </td>
           <td>Issues</td>
         </tr>
         <tr id="H.1.1.1">
