@@ -119,7 +119,7 @@
     <h1>ComfyUI frontend features</h1>
     <p>
       What a user can do in the ComfyUI frontend, version 1.63.0, one ability
-      per row. So far 2,215 rows in 23 categories. 3 still need a screenshot.
+      per row. So far 2,221 rows in 23 categories. 3 still need a screenshot.
     </p>
     <p>
       Numbers read category, area, feature, ability. Click a screenshot to see
@@ -6907,6 +6907,99 @@
               User is able to right-click an input or output dot and choose
               Rename Slot to give it another label. In Nodes 2.0, double-click
               the label of an input instead.
+            </p>
+          </td>
+          <td>Links</td>
+        </tr>
+        <tr id="L.1.1.10">
+          <td><a href="#L.1.1.10">L.1.1.10</a></td>
+          <td>
+            <button popovertarget="L.1.1.10-large">
+              <img
+                src="thumbnails/l-tell-which-inputs-are-optional.webp"
+                alt="Tell which inputs are optional"
+                width="280"
+                height="168"
+                loading="lazy"
+              />
+            </button>
+            <div id="L.1.1.10-large" popover>
+              <button popovertarget="L.1.1.10-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/l-tell-which-inputs-are-optional.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Tell which inputs are optional</b>
+            <p>
+              User is able to see from a ring instead of a full dot that an
+              input may stay empty.
+            </p>
+          </td>
+          <td>Links</td>
+        </tr>
+        <tr id="L.1.1.11">
+          <td><a href="#L.1.1.11">L.1.1.11</a></td>
+          <td>
+            <button popovertarget="L.1.1.11-large">
+              <img
+                src="thumbnails/l-tell-which-outputs-give-a-list.webp"
+                alt="Tell which outputs give a list"
+                width="280"
+                height="129"
+                loading="lazy"
+              />
+            </button>
+            <div id="L.1.1.11-large" popover>
+              <button popovertarget="L.1.1.11-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/l-tell-which-outputs-give-a-list.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Tell which outputs give a list</b>
+            <p>
+              User is able to see from a square instead of a round dot that an
+              output hands over several results one after the other.
+            </p>
+          </td>
+          <td>Links</td>
+        </tr>
+        <tr id="L.1.1.12">
+          <td><a href="#L.1.1.12">L.1.1.12</a></td>
+          <td>
+            <button popovertarget="L.1.1.12-large">
+              <img
+                src="thumbnails/l-tell-when-an-input-takes-several-kinds.webp"
+                alt="Tell when an input takes several kinds"
+                width="280"
+                height="162"
+                loading="lazy"
+              />
+            </button>
+            <div id="L.1.1.12-large" popover>
+              <button popovertarget="L.1.1.12-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/l-tell-when-an-input-takes-several-kinds.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Tell when an input takes several kinds</b>
+            <p>
+              User is able to see from a dot in several colors that an input
+              accepts more than one kind of data, such as a picture or a mask.
             </p>
           </td>
           <td>Links</td>
@@ -14884,6 +14977,38 @@
           </td>
           <td>Widgets</td>
         </tr>
+        <tr id="W.6.3.14">
+          <td><a href="#W.6.3.14">W.6.3.14</a></td>
+          <td>
+            <button popovertarget="W.6.3.14-large">
+              <img
+                src="thumbnails/w-edit-boxes-in-a-large-window.webp"
+                alt="Edit boxes in a large window"
+                width="280"
+                height="185"
+                loading="lazy"
+              />
+            </button>
+            <div id="W.6.3.14-large" popover>
+              <button popovertarget="W.6.3.14-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/w-edit-boxes-in-a-large-window.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Edit boxes in a large window</b>
+            <p>
+              User is able to open the boxes in a full window, where all boxes
+              and their descriptions are listed next to the picture. Needs Nodes
+              2.0.
+            </p>
+          </td>
+          <td>Widgets</td>
+        </tr>
         <tr id="W.6.4.1">
           <td><a href="#W.6.4.1">W.6.4.1</a></td>
           <td>
@@ -18860,8 +18985,9 @@
           <td>
             <b>See the safety status of a node pack</b>
             <p>
-              User is able to see if a pack is marked as active, pending,
-              flagged, banned or deleted. Needs the Nodes Manager.
+              User is able to see if a pack is marked as verified, active,
+              pending, flagged, banned or deleted. Verified means active and
+              without conflicts on this server. Needs the Nodes Manager.
             </p>
           </td>
           <td>Custom Nodes</td>
@@ -20623,6 +20749,40 @@
             <p>
               User is able to install an add-on that shows a short label in the
               top bar, for example its state.
+            </p>
+          </td>
+          <td>Custom Nodes</td>
+        </tr>
+        <tr id="CN.4.2.10">
+          <td><a href="#CN.4.2.10">CN.4.2.10</a></td>
+          <td>
+            <button popovertarget="CN.4.2.10-large">
+              <img
+                src="thumbnails/cn-add-ons-with-buttons-in-the-title-of-a-node.webp"
+                alt="Add-ons with buttons in the title of a node"
+                width="280"
+                height="106"
+                loading="lazy"
+              />
+            </button>
+            <div id="CN.4.2.10-large" popover>
+              <button
+                popovertarget="CN.4.2.10-large"
+                popovertargetaction="hide"
+              >
+                <img
+                  src="screenshots/cn-add-ons-with-buttons-in-the-title-of-a-node.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Add-ons with buttons in the title of a node</b>
+            <p>
+              User is able to click a small button that an add-on put into the
+              title of a node.
             </p>
           </td>
           <td>Custom Nodes</td>
@@ -48143,6 +48303,38 @@
           </td>
           <td>Issues</td>
         </tr>
+        <tr id="I.1.1.9">
+          <td><a href="#I.1.1.9">I.1.1.9</a></td>
+          <td>
+            <button popovertarget="I.1.1.9-large">
+              <img
+                src="thumbnails/i-warning-sign-on-a-node-that-lacks-a-file.webp"
+                alt="Warning sign on a node that lacks a file"
+                width="280"
+                height="167"
+                loading="lazy"
+              />
+            </button>
+            <div id="I.1.1.9-large" popover>
+              <button popovertarget="I.1.1.9-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/i-warning-sign-on-a-node-that-lacks-a-file.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Warning sign on a node that lacks a file</b>
+            <p>
+              User is able to spot a node with a missing file or model by the
+              warning sign in its title. Shown when the Issues tab is switched
+              off. Needs Nodes 2.0.
+            </p>
+          </td>
+          <td>Issues</td>
+        </tr>
         <tr id="I.1.2.1">
           <td><a href="#I.1.2.1">I.1.2.1</a></td>
           <td>
@@ -62678,8 +62870,8 @@
               <img
                 src="thumbnails/b-see-the-tax-before-paying.webp"
                 alt="See the tax before paying"
-                width="203"
-                height="200"
+                width="280"
+                height="173"
                 loading="lazy"
               />
             </button>
