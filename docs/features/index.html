@@ -119,7 +119,7 @@
     <h1>ComfyUI frontend features</h1>
     <p>
       What a user can do in the ComfyUI frontend, version 1.63.0, one ability
-      per row. So far 2,220 rows in 23 categories. 3 still need a screenshot.
+      per row. So far 2,224 rows in 23 categories. 3 still need a screenshot.
     </p>
     <p>
       Numbers read category, area, feature, ability. Click a screenshot to see
@@ -5912,6 +5912,37 @@
             <p>
               User is able to drag the left edge of the panel to make it wider
               or narrower.
+            </p>
+          </td>
+          <td>Nodes</td>
+        </tr>
+        <tr id="N.3.5.19">
+          <td><a href="#N.3.5.19">N.3.5.19</a></td>
+          <td>
+            <button popovertarget="N.3.5.19-large">
+              <img
+                src="thumbnails/n-rename-a-node-in-the-panel.webp"
+                alt="Rename a node in the panel"
+                width="280"
+                height="103"
+                loading="lazy"
+              />
+            </button>
+            <div id="N.3.5.19-large" popover>
+              <button popovertarget="N.3.5.19-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/n-rename-a-node-in-the-panel.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Rename a node in the panel</b>
+            <p>
+              User is able to click the name at the top of the side panel and
+              type a new one. This works for groups too.
             </p>
           </td>
           <td>Nodes</td>
@@ -18250,8 +18281,8 @@
             <b>Undo a change inside a drawing field</b>
             <p>
               User is able to take back the last ten changes of a crop,
-              painting, set of boxes, curve or video cut with its own button.
-              Needs Nodes 2.0.
+              painting, set of boxes, curve or video cut with its own button, or
+              with Ctrl+Z while working in the field. Needs Nodes 2.0.
             </p>
           </td>
           <td>Widgets</td>
@@ -18282,7 +18313,7 @@
             <b>Redo a change inside a drawing field</b>
             <p>
               User is able to bring back a change of such a field that was just
-              taken back. Needs Nodes 2.0.
+              taken back, with its own button or Ctrl+Y. Needs Nodes 2.0.
             </p>
           </td>
           <td>Widgets</td>
@@ -30907,6 +30938,39 @@
           </td>
           <td>Running</td>
         </tr>
+        <tr id="R.3.2.17">
+          <td><a href="#R.3.2.17">R.3.2.17</a></td>
+          <td>
+            <button popovertarget="R.3.2.17-large">
+              <img
+                src="thumbnails/r-choose-which-running-job-to-follow.webp"
+                alt="Choose which running job to follow"
+                width="275"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="R.3.2.17-large" popover>
+              <button popovertarget="R.3.2.17-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/r-choose-which-running-job-to-follow.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Choose which running job to follow</b>
+            <p>
+              User is able to click another running job in the list, so that the
+              nodes show the progress and the live picture of that job. A frame
+              marks it. Several jobs can run at once on Comfy Cloud, or on a
+              self-hosted server with a start option.
+            </p>
+          </td>
+          <td>Running</td>
+        </tr>
         <tr id="R.3.3.1">
           <td><a href="#R.3.3.1">R.3.3.1</a></td>
           <td>
@@ -32821,7 +32885,8 @@
             <b>HDR viewer</b>
             <p>
               User is able to open EXR and HDR files, which hold more light than
-              a screen can show, in a viewer of their own.
+              a screen can show, in a viewer of their own. In Nodes 2.0 the
+              picture on a node has a button for this viewer too.
             </p>
           </td>
           <td>Assets</td>
@@ -45709,6 +45774,38 @@
               User is able to click a workflow named in a sent message to go to
               its tab. Needs a Comfy account. Experimental. Needs a start option
               on the server.
+            </p>
+          </td>
+          <td>AI Agents</td>
+        </tr>
+        <tr id="AI.2.3.6">
+          <td><a href="#AI.2.3.6">AI.2.3.6</a></td>
+          <td>
+            <button popovertarget="AI.2.3.6-large">
+              <img
+                src="thumbnails/ai-mention-an-attached-file-in-an-agent-message.webp"
+                alt="Mention an attached file in an agent message"
+                width="265"
+                height="200"
+                loading="lazy"
+              />
+            </button>
+            <div id="AI.2.3.6-large" popover>
+              <button popovertarget="AI.2.3.6-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/ai-mention-an-attached-file-in-an-agent-message.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>Mention an attached file in an agent message</b>
+            <p>
+              User is able to type @ and pick one of the attached files, so that
+              the agent knows exactly which one is meant. Needs a Comfy account.
+              Experimental. Needs a start option on the server.
             </p>
           </td>
           <td>AI Agents</td>
@@ -65869,6 +65966,39 @@
               User is able to read in the billing settings that members will no
               longer see the balance once projects are turned on, and dismiss
               the note. For owners. Comfy Cloud only. Needs a team workspace.
+            </p>
+          </td>
+          <td>Team Workspaces</td>
+        </tr>
+        <tr id="TW.5.1.6">
+          <td><a href="#TW.5.1.6">TW.5.1.6</a></td>
+          <td>
+            <button popovertarget="TW.5.1.6-large">
+              <img
+                src="thumbnails/tw-see-who-used-the-shared-credits.webp"
+                alt="See who used the shared credits"
+                width="280"
+                height="181"
+                loading="lazy"
+              />
+            </button>
+            <div id="TW.5.1.6-large" popover>
+              <button popovertarget="TW.5.1.6-large" popovertargetaction="hide">
+                <img
+                  src="screenshots/tw-see-who-used-the-shared-credits.webp"
+                  alt="Close"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </td>
+          <td>
+            <b>See who used the shared credits</b>
+            <p>
+              User is able to see in the activity list which member caused each
+              charge, even after that person has left the team. Found on the
+              older of the two billing screens. Needs a Comfy account. Needs a
+              team workspace.
             </p>
           </td>
           <td>Team Workspaces</td>
