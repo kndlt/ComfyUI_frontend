@@ -10,6 +10,7 @@
         color-scheme: light dark;
         --line: light-dark(#d4d4d8, #3f3f46);
         --quiet: light-dark(#82828b, #8b8b95);
+        --details: light-dark(#6b6b74, #a1a1aa);
       }
       body {
         max-width: 1000px;
@@ -85,8 +86,12 @@
       a:hover {
         text-decoration: underline;
       }
-      p {
+      p,
+      p + small {
         margin: 0.25rem 0 0;
+      }
+      p + small {
+        color: var(--details);
       }
       button {
         display: block;
@@ -232,7 +237,7 @@
         },
         feature: {
           title: () => `Feature (${number(features.length)})`,
-          cell: ({ no, path, name, description }) => [
+          cell: ({ no, path, name, text, details }) => [
             element(
               'small',
               {},
@@ -240,7 +245,8 @@
               ` ${path.join(' > ')}`,
             ),
             element('b', {}, name),
-            element('p', {}, description),
+            element('p', {}, text),
+            ...(details ? [element('small', {}, details)] : []),
           ],
         },
       }
@@ -270,13 +276,14 @@
 
       const rows = features.map((feature, position) => {
         const { no, path, name, text, note, labels = [], screenshot } = feature
-        const description = [text, note, ...labels].filter(Boolean).join(' ')
-        const row = { ...feature, position, description }
+        const details = [note, ...labels].filter(Boolean).join(' ')
+        const row = { ...feature, position, details }
         const cells = shownColumns.map((column) =>
           element('td', { className: column }, ...columns[column].cell(row)),
         )
         const node = element('tr', { id: no }, ...cells)
-        const words = [no, ...path, name, description, screenshot ? '' : 'todo']
+        const todo = screenshot ? '' : 'todo'
+        const words = [no, ...path, name, text, details, todo]
         return { ...row, node, words: words.join(' ').toLowerCase() }
       })
 
