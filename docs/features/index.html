@@ -123,7 +123,7 @@
     </p>
     <p>
       Numbers read category, area, feature, ability. Click a screenshot to see
-      it larger.
+      it larger. On a Mac, nearly all shortcuts work with Cmd instead of Ctrl.
     </p>
     <table>
       <thead>
@@ -23769,9 +23769,9 @@
             <b>Load all model folders at once</b>
             <p>
               User is able to load the content of every model folder with one
-              button instead of opening them one by one. Only needed when the
-              server runs with --disable-assets. Otherwise the app loads all
-              folders by itself. Needs a start option on the server.
+              button instead of opening them one by one. When the server runs
+              with --enable-assets the button is gone, because the app then
+              loads all folders by itself.
             </p>
           </td>
           <td>Models</td>
@@ -29192,7 +29192,7 @@
             <b>Run on change</b>
             <p>
               User is able to have the workflow run again after every change.
-              Stops by itself after an error.
+              Changes made during a run start one more run when it ends.
             </p>
           </td>
           <td>Running</td>
@@ -29223,7 +29223,8 @@
             <b>Run without a pause</b>
             <p>
               User is able to have the workflow run again as soon as the last
-              run finishes. Not offered on Comfy Cloud.
+              run finishes. Stops by itself after an error. Not offered on Comfy
+              Cloud.
             </p>
           </td>
           <td>Running</td>
