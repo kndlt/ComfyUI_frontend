@@ -64,7 +64,7 @@
         background: var(--head);
       }
       .no {
-        width: 5rem;
+        width: 7.5rem;
       }
       .screenshot {
         width: 280px;
@@ -93,6 +93,23 @@
       }
       p {
         margin: 0.25rem 0 0;
+      }
+      .pill {
+        display: block;
+        width: fit-content;
+        margin-top: 0.35rem;
+        padding: 0 0.5rem;
+        border-radius: 1rem;
+        background: light-dark(
+          oklch(93% 0.05 var(--hue)),
+          oklch(33% 0.07 var(--hue))
+        );
+        color: light-dark(
+          oklch(38% 0.1 var(--hue)),
+          oklch(88% 0.07 var(--hue))
+        );
+        font-size: 0.75rem;
+        white-space: nowrap;
       }
       button {
         display: block;
@@ -228,7 +245,14 @@
       const columns = {
         no: {
           title: 'No.',
-          cell: ({ no }) => [element('a', { href: `#${no}` }, no)],
+          cell: ({ no, category, hue }) => [
+            element('a', { href: `#${no}` }, no),
+            element(
+              'span',
+              { className: 'pill', style: `--hue: ${hue}` },
+              category,
+            ),
+          ],
           sortBy: ({ position }) => position,
         },
         screenshot: {
@@ -284,7 +308,8 @@
           screenshot,
         } = feature
         const description = [text, note, ...labels].filter(Boolean).join(' ')
-        const row = { ...feature, position, description }
+        const hue = categories.indexOf(category) * 137.5
+        const row = { ...feature, position, description, hue }
         const cells = shownColumns.map((column) =>
           element('td', { className: column }, ...columns[column].cell(row)),
         )
