@@ -9,10 +9,10 @@
       :root {
         color-scheme: light dark;
         --line: light-dark(#d4d4d8, #3f3f46);
-        --head: light-dark(#f4f4f5, #27272a);
+        --quiet: light-dark(#82828b, #8b8b95);
       }
       body {
-        max-width: 1200px;
+        max-width: 1000px;
         margin: 2rem auto;
         padding: 0 1rem;
         font:
@@ -53,27 +53,18 @@
       }
       th,
       td {
-        padding: 0.75rem;
-        border: 1px solid var(--line);
+        padding: 1rem 1.5rem 1rem 0;
         text-align: left;
         vertical-align: top;
       }
       th {
-        position: sticky;
-        top: 3.1rem;
-        background: var(--head);
-      }
-      .no {
-        width: 7.5rem;
+        padding-block: 0.5rem;
       }
       .screenshot {
         width: 280px;
       }
-      .category {
-        width: 9rem;
-      }
       tr {
-        scroll-margin-top: 6rem;
+        scroll-margin-top: 3.25rem;
       }
       tr[hidden] {
         display: none;
@@ -84,32 +75,18 @@
       a {
         color: inherit;
       }
-      td a {
+      small {
+        display: block;
+        color: var(--quiet);
+      }
+      small a {
         text-decoration: none;
-        white-space: nowrap;
       }
       a:hover {
         text-decoration: underline;
       }
       p {
         margin: 0.25rem 0 0;
-      }
-      .pill {
-        display: block;
-        width: fit-content;
-        margin-top: 0.35rem;
-        padding: 0 0.5rem;
-        border-radius: 1rem;
-        background: light-dark(
-          oklch(93% 0.05 var(--hue)),
-          oklch(33% 0.07 var(--hue))
-        );
-        color: light-dark(
-          oklch(38% 0.1 var(--hue)),
-          oklch(88% 0.07 var(--hue))
-        );
-        font-size: 0.75rem;
-        white-space: nowrap;
       }
       button {
         display: block;
@@ -119,17 +96,7 @@
         color: inherit;
         font: inherit;
       }
-      th button {
-        cursor: pointer;
-      }
-      [aria-sort='ascending'] button::after {
-        content: ' \2191';
-      }
-      [aria-sort='descending'] button::after {
-        content: ' \2193';
-      }
       td button {
-        margin: auto;
         cursor: zoom-in;
       }
       img {
@@ -164,14 +131,24 @@
           display: block;
         }
         tr {
-          padding: 0.75rem 0;
-          border-top: 1px solid var(--line);
-          scroll-margin-top: 3.25rem;
+          padding: 1rem 0;
+          scroll-margin-top: 0;
+        }
+        form {
+          position: static;
+          flex-wrap: wrap;
+          gap: 0.5rem;
+          height: auto;
+        }
+        input {
+          flex-basis: 100%;
+        }
+        select {
+          flex: 1;
         }
         td {
           width: auto;
           padding: 0.25rem 0;
-          border: 0;
         }
       }
     </style>
@@ -183,9 +160,8 @@
       per row. <span id="summary"></span>
     </p>
     <p>
-      Numbers read category, area, feature, ability. Click a screenshot to see
-      it larger, or a column heading to sort. On a Mac, nearly all shortcuts
-      work with Cmd instead of Ctrl. All rows are in
+      Click a screenshot to see it larger. On a Mac, nearly all shortcuts work
+      with Cmd instead of Ctrl. All rows are in
       <a href="features.jsonl">features.jsonl</a>, one per line.
     </p>
     <form>
@@ -197,6 +173,11 @@
       />
       <select name="category" aria-label="Category">
         <option value="">All categories</option>
+      </select>
+      <select name="sort" aria-label="Sort">
+        <option value="">Sort by number</option>
+        <option value="name">Sort by name</option>
+        <option value="category">Sort by category</option>
       </select>
       <output></output>
     </form>
@@ -243,41 +224,29 @@
       }
 
       const columns = {
-        no: {
-          title: 'No.',
-          cell: ({ no, category, hue }) => [
-            element('a', { href: `#${no}` }, no),
-            element(
-              'span',
-              { className: 'pill', style: `--hue: ${hue}` },
-              category,
-            ),
-          ],
-          sortBy: ({ position }) => position,
-        },
         screenshot: {
           title: 'Screenshot',
           cell: (row) => [thumbnail(row)],
         },
         feature: {
           title: 'Feature',
-          cell: ({ name, description }) => [
+          cell: ({ no, path, name, description }) => [
+            element(
+              'small',
+              {},
+              element('a', { href: `#${no}` }, no),
+              ` ${path.join(' > ')}`,
+            ),
             element('b', {}, name),
             element('p', {}, description),
           ],
-          sortBy: ({ name }) => name,
-        },
-        category: {
-          title: 'Category',
-          cell: ({ category }) => [category],
-          sortBy: ({ category }) => category,
         },
       }
 
       const parameters = new URLSearchParams(location.search)
       const view = {
-        columns: 'no,screenshot,feature,category',
-        sort: 'no',
+        columns: 'screenshot,feature',
+        sort: '',
         category: '',
         search: '',
         ...Object.fromEntries(parameters),
@@ -289,62 +258,39 @@
       const response = await fetch('features.jsonl')
       const lines = (await response.text()).trim().split('\n')
       const features = lines.map((line) => JSON.parse(line))
-      const categories = [...new Set(features.map(({ category }) => category))]
+      const categories = [...new Set(features.map(({ path }) => path[0]))]
       const collator = new Intl.Collator('en', { numeric: true })
       features.sort(
         (a, b) =>
-          categories.indexOf(a.category) - categories.indexOf(b.category) ||
+          categories.indexOf(a.path[0]) - categories.indexOf(b.path[0]) ||
           collator.compare(a.no, b.no),
       )
 
       const rows = features.map((feature, position) => {
-        const {
-          no,
-          category,
-          name,
-          text,
-          note,
-          labels = [],
-          screenshot,
-        } = feature
+        const { no, path, name, text, note, labels = [], screenshot } = feature
         const description = [text, note, ...labels].filter(Boolean).join(' ')
-        const hue = categories.indexOf(category) * 137.5
-        const row = { ...feature, position, description, hue }
+        const row = { ...feature, position, description }
         const cells = shownColumns.map((column) =>
           element('td', { className: column }, ...columns[column].cell(row)),
         )
         const node = element('tr', { id: no }, ...cells)
-        const words = [
-          no,
-          category,
-          name,
-          description,
-          screenshot ? '' : 'todo',
-        ]
+        const words = [no, ...path, name, description, screenshot ? '' : 'todo']
         return { ...row, node, words: words.join(' ').toLowerCase() }
       })
 
       const number = (count) => count.toLocaleString('en')
 
+      const sorted = {
+        name: ({ name }) => name,
+        category: ({ path }) => path[0],
+      }
+
       const sort = () => {
-        const name = view.sort.replace('-', '')
-        const { sortBy = columns.no.sortBy } = columns[name] ?? {}
-        const direction = view.sort.startsWith('-') ? -1 : 1
-        rows.sort((a, b) => {
-          const [x, y] = [sortBy(a), sortBy(b)]
-          const difference =
-            typeof x === 'number' ? x - y : collator.compare(x, y)
-          return direction * difference || a.position - b.position
-        })
+        const by = sorted[view.sort] ?? (() => '')
+        rows.sort(
+          (a, b) => collator.compare(by(a), by(b)) || a.position - b.position,
+        )
         find('tbody').append(...rows.map(({ node }) => node))
-        for (const heading of document.querySelectorAll('th')) {
-          heading.ariaSort =
-            heading.className !== name
-              ? null
-              : direction === 1
-                ? 'ascending'
-                : 'descending'
-        }
       }
 
       const filter = () => {
@@ -352,7 +298,7 @@
         let shown = 0
         for (const row of rows) {
           const matches =
-            (!view.category || row.category === view.category) &&
+            (!view.category || row.path[0] === view.category) &&
             words.every((word) => row.words.includes(word))
           row.node.hidden = !matches
           if (matches) shown++
@@ -360,34 +306,32 @@
         find('output').textContent = `${number(shown)} rows`
       }
 
-      const remember = (name, value, standard) => {
+      const remember = (name, value) => {
         view[name] = value
-        if (value === standard) parameters.delete(name)
-        else parameters.set(name, value)
+        if (value) parameters.set(name, value)
+        else parameters.delete(name)
         const query = parameters.size ? `?${parameters}` : location.pathname
         history.replaceState(null, '', query)
       }
 
       for (const name of shownColumns) {
-        const { title, sortBy } = columns[name]
-        const onclick = () => {
-          remember('sort', view.sort === name ? `-${name}` : name, 'no')
-          sort()
-        }
-        const label = sortBy ? element('button', { onclick }, title) : title
         find('thead tr').append(
-          element('th', { className: name, scope: 'col' }, label),
+          element('th', { className: name, scope: 'col' }, columns[name].title),
         )
       }
 
-      const { search, category } = find('form').elements
-      category.append(...categories.map((name) => element('option', {}, name)))
-      search.value = view.search
-      category.value = view.category
+      const fields = find('form').elements
+      fields.category.append(
+        ...categories.map((name) => element('option', {}, name)),
+      )
+      for (const name of ['search', 'category', 'sort']) {
+        fields[name].value = view[name]
+      }
       find('form').onsubmit = (event) => event.preventDefault()
       find('form').oninput = ({ target }) => {
-        remember(target.name, target.value, '')
-        filter()
+        remember(target.name, target.value)
+        if (target.name === 'sort') sort()
+        else filter()
       }
 
       const missing = rows.filter(({ screenshot }) => !screenshot).length
