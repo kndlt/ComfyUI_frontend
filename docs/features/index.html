@@ -200,6 +200,8 @@
         return node
       }
 
+      const number = (count) => count.toLocaleString('en')
+
       const thumbnail = ({ name, screenshot, size }) => {
         if (!screenshot) return 'TODO'
         return element(
@@ -225,11 +227,11 @@
 
       const columns = {
         screenshot: {
-          title: 'Screenshot',
+          title: () => 'Screenshot',
           cell: (row) => [thumbnail(row)],
         },
         feature: {
-          title: 'Feature',
+          title: () => `Feature (${number(features.length)})`,
           cell: ({ no, path, name, description }) => [
             element(
               'small',
@@ -278,8 +280,6 @@
         return { ...row, node, words: words.join(' ').toLowerCase() }
       })
 
-      const number = (count) => count.toLocaleString('en')
-
       const sorted = {
         name: ({ name }) => name,
         category: ({ path }) => path[0],
@@ -316,7 +316,11 @@
 
       for (const name of shownColumns) {
         find('thead tr').append(
-          element('th', { className: name, scope: 'col' }, columns[name].title),
+          element(
+            'th',
+            { className: name, scope: 'col' },
+            columns[name].title(),
+          ),
         )
       }
 
